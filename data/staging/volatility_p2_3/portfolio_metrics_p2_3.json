@@ -1,0 +1,675 @@
+{
+  "execution_timestamp_utc": "2026-10-26T17:12:40.353218+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P2.3: Volatility-Conditioned Sizing & Risk Parity Simulation",
+  "scope": "Tier 2 Development Window Only (750 sessions)",
+  "tier3_status": "SEALED",
+  "evaluation_window": {
+    "start_date": "2022-08-05",
+    "end_date": "2025-08-01",
+    "n_sessions": 750
+  },
+  "cost_assumptions": {
+    "baseline_bps": 5.0,
+    "zero_cost_bps": 0.0,
+    "stress_bps": 10.0
+  },
+  "strategies": {
+    "equal_weight_50_50": {
+      "name": "Equal-Weighted Benchmark (50/50)",
+      "description": "50% AAPL / 50% SPY fixed-weight allocation rebalanced daily",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.42525984034738884,
+        "cagr": 0.12644087219032585,
+        "annualized_mean": 0.14148770173969255,
+        "annualized_vol": 0.21255793684832672,
+        "sharpe_ratio": 0.594853685847305,
+        "sortino_ratio": 1.007245923892929,
+        "max_drawdown": -0.25547694305073165,
+        "calmar_ratio": 0.494920874973902
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.42818567071966873,
+        "cagr": 0.1272173106134027,
+        "annualized_mean": 0.14217633383927278,
+        "annualized_vol": 0.21255494255160062,
+        "sharpe_ratio": 0.5985149490584956,
+        "sortino_ratio": 1.0135305931781322,
+        "max_drawdown": -0.25532777827010067,
+        "calmar_ratio": 0.4982509599046633
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.1272173106134027,
+        "net_5bps_cagr": 0.12644087219032585,
+        "net_10bps_cagr": 0.12566487109129354,
+        "cost_drag_annualized_cagr": 0.0007764384230768417
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.005465334123652549,
+        "annualized_turnover": 1.3772641991604422,
+        "total_cost_drag_5bps": 0.002049500296369706
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.5,
+        "aapl_std": 0.0,
+        "aapl_min": 0.5,
+        "aapl_max": 0.5,
+        "spy_mean": 0.5,
+        "spy_std": 0.0,
+        "spy_min": 0.5,
+        "spy_max": 0.5,
+        "cash_mean": 0.0,
+        "cash_min": 0.0,
+        "cash_max": 0.0,
+        "total_exposure_mean": 1.0
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.6331887236751231,
+        "spy_pct": 0.36681127632487665
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.15983360705592176,
+          "net_ann_mean": -0.38208684029442413,
+          "net_ann_vol": 0.2977116325350985,
+          "net_sharpe": -1.2834125325935266,
+          "net_max_drawdown": -0.19630747279696484
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.386523347628819,
+          "net_ann_mean": 0.27635902437472765,
+          "net_ann_vol": 0.1514859950280446,
+          "net_sharpe": 1.8243206200254043,
+          "net_max_drawdown": -0.12217878484715186
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.2234931876147661,
+          "net_ann_mean": 0.17715197700760354,
+          "net_ann_vol": 0.22888384619150703,
+          "net_sharpe": 0.7739819998453737,
+          "net_max_drawdown": -0.25547694305073076
+        }
+      }
+    },
+    "benchmark_60_40": {
+      "name": "Benchmark 60/40 Equity (60% SPY / 40% AAPL)",
+      "description": "60% SPY / 40% AAPL fixed-weight allocation rebalanced daily",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.45980542753856524,
+        "cagr": 0.1355417627940123,
+        "annualized_mean": 0.14733041901482308,
+        "annualized_vol": 0.20178672082571555,
+        "sharpe_ratio": 0.6717080402484987,
+        "sortino_ratio": 1.1383266691281317,
+        "max_drawdown": -0.23919391538065646,
+        "calmar_ratio": 0.5666605798826835
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.46271107265974787,
+        "cagr": 0.1363006954060142,
+        "annualized_mean": 0.1479981778054419,
+        "annualized_vol": 0.20178370401238138,
+        "sharpe_ratio": 0.6754792022137269,
+        "sortino_ratio": 1.1448097775025368,
+        "max_drawdown": -0.23904774655433114,
+        "calmar_ratio": 0.5701818878055626
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.1363006954060142,
+        "net_5bps_cagr": 0.1355417627940123,
+        "net_10bps_cagr": 0.1347832390155621,
+        "cost_drag_annualized_cagr": 0.0007589326120018836
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.005299672941419481,
+        "annualized_turnover": 1.3355175812377091,
+        "total_cost_drag_5bps": 0.0019873773530323055
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.4,
+        "aapl_std": 0.0,
+        "aapl_min": 0.4,
+        "aapl_max": 0.4,
+        "spy_mean": 0.5999999999999999,
+        "spy_std": 1.1102230246251565e-16,
+        "spy_min": 0.6,
+        "spy_max": 0.6,
+        "cash_mean": 0.0,
+        "cash_min": 0.0,
+        "cash_max": 0.0,
+        "total_exposure_mean": 1.0
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.5211872333520058,
+        "spy_pct": 0.4788127666479942
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.14258708497735972,
+          "net_ann_mean": -0.336255872626359,
+          "net_ann_vol": 0.28437467952317325,
+          "net_sharpe": -1.1824395659633895,
+          "net_max_drawdown": -0.18002964076870476
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.3891195606355542,
+          "net_ann_mean": 0.2767454748475954,
+          "net_ann_vol": 0.1437914564739716,
+          "net_sharpe": 1.9246308621798434,
+          "net_max_drawdown": -0.11682054453936734
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.22564677360097907,
+          "net_ann_mean": 0.1757866859048515,
+          "net_ann_vol": 0.2166376102258389,
+          "net_sharpe": 0.8114319841397741,
+          "net_max_drawdown": -0.23919391538065743
+        }
+      }
+    },
+    "buy_and_hold_spy": {
+      "name": "SPY Buy-and-Hold",
+      "description": "100% SPY market index buy-and-hold",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.5919439977081273,
+        "cagr": 0.1690894355412107,
+        "annualized_mean": 0.1711175536701184,
+        "annualized_vol": 0.17287399110034116,
+        "sharpe_ratio": 0.9781080107247956,
+        "sortino_ratio": 1.6597821031789104,
+        "max_drawdown": -0.1875523416145791,
+        "calmar_ratio": 0.9015586480316532
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.5927412940317482,
+        "cagr": 0.16928613664200975,
+        "annualized_mean": 0.1712855536701184,
+        "annualized_vol": 0.17287195692163326,
+        "sharpe_ratio": 0.97925736282809,
+        "sortino_ratio": 1.661659176742613,
+        "max_drawdown": -0.18755234161457918,
+        "calmar_ratio": 0.9026074277968411
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.16928613664200975,
+        "net_5bps_cagr": 0.1690894355412107,
+        "net_10bps_cagr": 0.16889266901611166,
+        "cost_drag_annualized_cagr": 0.00019670110079905712
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.0013333333333333333,
+        "annualized_turnover": 0.33599999999999997,
+        "total_cost_drag_5bps": 0.0005
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.0,
+        "aapl_std": 0.0,
+        "aapl_min": 0.0,
+        "aapl_max": 0.0,
+        "spy_mean": 1.0,
+        "spy_std": 0.0,
+        "spy_min": 1.0,
+        "spy_max": 1.0,
+        "cash_mean": 0.0,
+        "cash_min": 0.0,
+        "cash_max": 0.0,
+        "total_exposure_mean": 1.0
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.0,
+        "spy_pct": 0.9999999999999999
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.07140091435021989,
+          "net_ann_mean": -0.1524888356250457,
+          "net_ann_vol": 0.24109669264463643,
+          "net_sharpe": -0.6324799977650711,
+          "net_max_drawdown": -0.166803139244842
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.396311024749326,
+          "net_ann_mean": 0.2786393777030598,
+          "net_ann_vol": 0.12668999518450422,
+          "net_sharpe": 2.199379495573151,
+          "net_max_drawdown": -0.09974324386754842
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.2277709885357082,
+          "net_ann_mean": 0.17079663350094315,
+          "net_ann_vol": 0.18465360826672333,
+          "net_sharpe": 0.9249569239623824,
+          "net_max_drawdown": -0.18755234161457923
+        }
+      }
+    },
+    "buy_and_hold_aapl": {
+      "name": "AAPL Buy-and-Hold",
+      "description": "100% AAPL single-stock buy-and-hold",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.2471869951600807,
+        "cagr": 0.0770429163781925,
+        "annualized_mean": 0.11289911400842717,
+        "annualized_vol": 0.2793299751927784,
+        "sharpe_ratio": 0.27581327899027536,
+        "sortino_ratio": 0.46551585209236634,
+        "max_drawdown": -0.3336052559468621,
+        "calmar_ratio": 0.23094035541953267
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.24781271792378257,
+        "cagr": 0.07722444718688104,
+        "annualized_mean": 0.11306711400842716,
+        "annualized_vol": 0.2793278063678754,
+        "sharpe_ratio": 0.2764653050157715,
+        "sortino_ratio": 0.46660507908767246,
+        "max_drawdown": -0.33360525594686274,
+        "calmar_ratio": 0.23148450394672887
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.07722444718688104,
+        "net_5bps_cagr": 0.0770429163781925,
+        "net_10bps_cagr": 0.07686132508540933,
+        "cost_drag_annualized_cagr": 0.00018153080868854587
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.0013333333333333333,
+        "annualized_turnover": 0.33599999999999997,
+        "total_cost_drag_5bps": 0.0005
+      },
+      "weight_distribution": {
+        "aapl_mean": 1.0,
+        "aapl_std": 0.0,
+        "aapl_min": 1.0,
+        "aapl_max": 1.0,
+        "spy_mean": 0.0,
+        "spy_std": 0.0,
+        "spy_min": 0.0,
+        "spy_max": 0.0,
+        "cash_mean": 0.0,
+        "cash_min": 0.0,
+        "cash_max": 0.0,
+        "total_exposure_mean": 1.0
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 1.0,
+        "spy_pct": 0.0
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.24272956842112048,
+          "net_ann_mean": -0.6105757353763421,
+          "net_ann_vol": 0.37405242185682913,
+          "net_sharpe": -1.6323266464774924,
+          "net_max_drawdown": -0.28228308802788044
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.3688220090513261,
+          "net_ann_mean": 0.27495013331991536,
+          "net_ann_vol": 0.20248726586938035,
+          "net_sharpe": 1.357863824865308,
+          "net_max_drawdown": -0.14932367073213904
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.20318828433738778,
+          "net_ann_mean": 0.18468495472497007,
+          "net_ann_vol": 0.3052084914313915,
+          "net_sharpe": 0.6051108010095644,
+          "net_max_drawdown": -0.3336052559468632
+        }
+      }
+    },
+    "har_rv_inverse_vol": {
+      "name": "HAR-RV Inverse-Volatility (Fully Invested)",
+      "description": "Long-only 100% equity allocated inversely to forward HAR-RV volatility",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.44015375109989296,
+        "cagr": 0.13038237394463192,
+        "annualized_mean": 0.14217769069275787,
+        "annualized_vol": 0.1987781958296411,
+        "sharpe_ratio": 0.6559188919109294,
+        "sortino_ratio": 1.1073868002454632,
+        "max_drawdown": -0.2476362882363851,
+        "calmar_ratio": 0.5265075440808311
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.46774219798790595,
+        "cagr": 0.1376124236164431,
+        "annualized_mean": 0.14855281016613228,
+        "annualized_vol": 0.19876132158537413,
+        "sharpe_ratio": 0.6923501137887852,
+        "sortino_ratio": 1.1699754560186115,
+        "max_drawdown": -0.24616199457238616,
+        "calmar_ratio": 0.559031965334425
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.1376124236164431,
+        "net_5bps_cagr": 0.13038237394463192,
+        "net_10bps_cagr": 0.12319788621602701,
+        "cost_drag_annualized_cagr": 0.007230049671811178
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.0505961862966219,
+        "annualized_turnover": 12.75023894674872,
+        "total_cost_drag_5bps": 0.018973569861233212
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.35784278368789635,
+        "aapl_std": 0.04834049556985035,
+        "aapl_min": 0.2067997752401148,
+        "aapl_max": 0.5255352278777802,
+        "spy_mean": 0.6421572163121037,
+        "spy_std": 0.048340495569850345,
+        "spy_min": 0.47446477212221977,
+        "spy_max": 0.7932002247598852,
+        "cash_mean": -1.3322676295501879e-18,
+        "cash_min": -2.220446049250313e-16,
+        "cash_max": 2.220446049250313e-16,
+        "total_exposure_mean": 1.0
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.4688487730160458,
+        "spy_pct": 0.5311512269839541
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.13957327043175893,
+          "net_ann_mean": -0.32844342870335447,
+          "net_ann_vol": 0.28165859014052425,
+          "net_sharpe": -1.1661047814642844,
+          "net_max_drawdown": -0.18153634771236157
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.3992272465851763,
+          "net_ann_mean": 0.2822097108668044,
+          "net_ann_vol": 0.1408539519040127,
+          "net_sharpe": 2.003562605464708,
+          "net_max_drawdown": -0.11568650712227828
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.19620802889472677,
+          "net_ann_mean": 0.15683250326320763,
+          "net_ann_vol": 0.21327498637351608,
+          "net_sharpe": 0.7353534792333373,
+          "net_max_drawdown": -0.24763628823638484
+        }
+      }
+    },
+    "rolling20_inverse_vol": {
+      "name": "Rolling-20 Inverse-Volatility (P2.1 Benchmark)",
+      "description": "Long-only 100% equity allocated inversely to trailing 20-day historical volatility",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.4616138022963596,
+        "cagr": 0.1360142143925196,
+        "annualized_mean": 0.14721052726840478,
+        "annualized_vol": 0.19910733367901665,
+        "sharpe_ratio": 0.6831200633312169,
+        "sortino_ratio": 1.159781592890824,
+        "max_drawdown": -0.24133544322140693,
+        "calmar_ratio": 0.5635898837608236
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.46847509256180175,
+        "cagr": 0.13780325655878922,
+        "annualized_mean": 0.14878391148908066,
+        "annualized_vol": 0.19910278682476026,
+        "sharpe_ratio": 0.6921211840197714,
+        "sortino_ratio": 1.1752957450023447,
+        "max_drawdown": -0.24098116946243617,
+        "calmar_ratio": 0.5718424259712533
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.13780325655878922,
+        "net_5bps_cagr": 0.1360142143925196,
+        "net_10bps_cagr": 0.13422787377534462,
+        "cost_drag_annualized_cagr": 0.0017890421662696276
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.012487176354570242,
+        "annualized_turnover": 3.146768441351701,
+        "total_cost_drag_5bps": 0.004682691132963842
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.35787734143423083,
+        "aapl_std": 0.041726542496190594,
+        "aapl_min": 0.21891444904259008,
+        "aapl_max": 0.45894128685321406,
+        "spy_mean": 0.6421226585657691,
+        "spy_std": 0.041726542496190594,
+        "spy_min": 0.541058713146786,
+        "spy_max": 0.78108555095741,
+        "cash_mean": -3.848773152033876e-18,
+        "cash_min": -2.220446049250313e-16,
+        "cash_max": 2.220446049250313e-16,
+        "total_exposure_mean": 1.0
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.46922140489821745,
+        "spy_pct": 0.5307785951017825
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.1374047062932584,
+          "net_ann_mean": -0.32145138614890845,
+          "net_ann_vol": 0.28471433226271414,
+          "net_sharpe": -1.1290312770496427,
+          "net_max_drawdown": -0.1802914779898202
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.4025134768534495,
+          "net_ann_mean": 0.28417453064144665,
+          "net_ann_vol": 0.14129955558943033,
+          "net_sharpe": 2.011149500478003,
+          "net_max_drawdown": -0.11605515865370924
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.20814346213326296,
+          "net_ann_mean": 0.1641044916522359,
+          "net_ann_vol": 0.21246367641842281,
+          "net_sharpe": 0.7723884591408978,
+          "net_max_drawdown": -0.2413354432214074
+        }
+      }
+    },
+    "har_rv_vol_targeted_15pct": {
+      "name": "HAR-RV Volatility-Targeted 15% (with Cash)",
+      "description": "HAR-RV inverse-volatility scaled by target risk (15% ann vol), holding cash when risk spikes",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.3800846810975038,
+        "cagr": 0.11431589897226879,
+        "annualized_mean": 0.12192256774666167,
+        "annualized_vol": 0.16520607038787644,
+        "sharpe_ratio": 0.6919594340805639,
+        "sortino_ratio": 1.1176666951978065,
+        "max_drawdown": -0.19949514168047797,
+        "calmar_ratio": 0.5730259795266754
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.4122416210868656,
+        "cagr": 0.12297328896391013,
+        "annualized_mean": 0.1296635677108928,
+        "annualized_vol": 0.16519919044695552,
+        "sharpe_ratio": 0.7443940168907555,
+        "sortino_ratio": 1.2042072541566027,
+        "max_drawdown": -0.19766631592329992,
+        "calmar_ratio": 0.6221256686527573
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.12297328896391013,
+        "net_5bps_cagr": 0.11431589897226879,
+        "net_10bps_cagr": 0.10572472780386222,
+        "cost_drag_annualized_cagr": 0.00865738999164134
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.06143650765262782,
+        "annualized_turnover": 15.48199992846221,
+        "total_cost_drag_5bps": 0.023038690369735437
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.33655870071201327,
+        "aapl_std": 0.05261684814649502,
+        "aapl_min": 0.10955448466618213,
+        "aapl_max": 0.44844470901026406,
+        "spy_mean": 0.609725855912702,
+        "spy_std": 0.09769206059698331,
+        "spy_min": 0.16681881460423573,
+        "spy_max": 0.7932002247598852,
+        "cash_mean": 0.0537154433752847,
+        "cash_min": -2.220446049250313e-16,
+        "cash_max": 0.7217627778803002,
+        "total_exposure_mean": 0.9462845566247153
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.4688487730160458,
+        "spy_pct": 0.5311512269839541
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.1238246538478619,
+          "net_ann_mean": -0.29779437677911874,
+          "net_ann_vol": 0.2267030471354491,
+          "net_sharpe": -1.3135878875116949,
+          "net_max_drawdown": -0.16551568363641178
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.36602262920415196,
+          "net_ann_mean": 0.26217962758581054,
+          "net_ann_vol": 0.13685530816966485,
+          "net_sharpe": 1.915743211514867,
+          "net_max_drawdown": -0.11578373457572011
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.1530730256110051,
+          "net_ann_mean": 0.12076453106862627,
+          "net_ann_vol": 0.16659797636794194,
+          "net_sharpe": 0.7248859422032253,
+          "net_max_drawdown": -0.19949514168047736
+        }
+      }
+    },
+    "rolling20_vol_targeted_15pct": {
+      "name": "Rolling-20 Volatility-Targeted 15% (P2.1 Benchmark)",
+      "description": "Rolling-20 inverse-volatility scaled by target risk (15% ann vol), holding cash when risk spikes",
+      "net_5bps_metrics": {
+        "cumulative_return": 0.35523384133320324,
+        "cagr": 0.10753327695762871,
+        "annualized_mean": 0.11630210541902894,
+        "annualized_vol": 0.16827108757190523,
+        "sharpe_ratio": 0.6390478513528227,
+        "sortino_ratio": 1.0383579040822664,
+        "max_drawdown": -0.21848326248696567,
+        "calmar_ratio": 0.4921808459540188
+      },
+      "gross_metrics": {
+        "cumulative_return": 0.3629107103467051,
+        "cagr": 0.10963730241643632,
+        "annualized_mean": 0.11820005782534082,
+        "annualized_vol": 0.16826748078158255,
+        "sharpe_ratio": 0.6515656020235403,
+        "sortino_ratio": 1.0590593051211263,
+        "max_drawdown": -0.21802092516236538,
+        "calmar_ratio": 0.5028751361126773
+      },
+      "sensitivity": {
+        "net_0bps_cagr": 0.10963730241643632,
+        "net_5bps_cagr": 0.10753327695762871,
+        "net_10bps_cagr": 0.1054331467990195,
+        "cost_drag_annualized_cagr": 0.0021040254588076124
+      },
+      "turnover": {
+        "avg_daily_turnover": 0.01506311433580852,
+        "annualized_turnover": 3.795904812623747,
+        "total_cost_drag_5bps": 0.005648667875928196
+      },
+      "weight_distribution": {
+        "aapl_mean": 0.3349331566883203,
+        "aapl_std": 0.05128749026951779,
+        "aapl_min": 0.17145475836825347,
+        "aapl_max": 0.4270277465662132,
+        "spy_mean": 0.6059264180212139,
+        "spy_std": 0.09676437637555876,
+        "spy_min": 0.26233954461260817,
+        "spy_max": 0.78108555095741,
+        "cash_mean": 0.05914042529046573,
+        "cash_min": -2.220446049250313e-16,
+        "cash_max": 0.5650499172532564,
+        "total_exposure_mean": 0.9408595747095343
+      },
+      "average_risk_contributions": {
+        "aapl_pct": 0.46922140489821745,
+        "spy_pct": 0.5307785951017825
+      },
+      "regime_performance": {
+        "regime_1_bear_rate_hike": {
+          "name": "Regime 1: Rate Hike Bear Market (2022-08-05 to 2022-12-30)",
+          "n_sessions": 103,
+          "net_cum_return": -0.14166310083764888,
+          "net_ann_mean": -0.3492903408576668,
+          "net_ann_vol": 0.22077907986851542,
+          "net_sharpe": -1.5820807889302104,
+          "net_max_drawdown": -0.17565295660359917
+        },
+        "regime_2_ai_bull_expansion": {
+          "name": "Regime 2: AI Expansion Bull Rally (2023-01-03 to 2024-03-28)",
+          "n_sessions": 311,
+          "net_cum_return": 0.36751931556488326,
+          "net_ann_mean": 0.26306203477307094,
+          "net_ann_vol": 0.1368157968771147,
+          "net_sharpe": 1.9227460627908937,
+          "net_max_drawdown": -0.1160551586537087
+        },
+        "regime_3_rate_plateau_yen_shock": {
+          "name": "Regime 3: Rate Plateau & Yen Shock (2024-04-01 to 2025-08-01)",
+          "n_sessions": 336,
+          "net_cum_return": 0.15457722306373656,
+          "net_ann_mean": 0.1231880695184116,
+          "net_ann_vol": 0.17550120334371588,
+          "net_sharpe": 0.7019215092055524,
+          "net_max_drawdown": -0.21848326248696615
+        }
+      }
+    }
+  }
+}

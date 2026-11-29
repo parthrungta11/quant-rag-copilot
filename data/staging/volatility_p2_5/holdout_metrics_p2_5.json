@@ -1,0 +1,214 @@
+{
+  "metadata": {
+    "gate": "P2.5",
+    "title": "Final Holdout Evaluation of the Frozen Champion",
+    "holdout_window": "2025-08-11 to 2026-10-16",
+    "n_realized_sessions": 299,
+    "total_holdout_sessions": 300,
+    "unrealized_forward_date": "2026-10-19",
+    "frozen_protocol_hash_json": "644a91748e103e5fcd779e6b97b06cc2e55bc08838e92128ae005db58b727fc0",
+    "frozen_protocol_hash_md": "1cb70a9cef0f2ddb48e6eabd9647361b59e0fefc8047d35d2580cc80b026ab16",
+    "timestamp": "2026-10-26T23:15:27.208377"
+  },
+  "strategies": {
+    "har_rv_vol_targeted_15pct_band_5pct": {
+      "name": "Champion: HAR-RV Vol-Targeted 15% (5% Band)",
+      "role": "champion",
+      "gross_metrics": {
+        "cumulative_return": 0.294853846572507,
+        "cagr": 0.24331364538856826,
+        "annualized_mean": 0.22636566796024593,
+        "annualized_vol": 0.13051969293583957,
+        "sharpe_ratio": 1.8641910650845277,
+        "sortino_ratio": 3.242723484309123,
+        "max_drawdown": -0.0930598467786668,
+        "calmar_ratio": 2.6145932301743904
+      },
+      "net_metrics": {
+        "cumulative_return": 0.2866292547782925,
+        "cagr": 0.23665446254472422,
+        "annualized_mean": 0.2209799038809652,
+        "annualized_vol": 0.1304351904635474,
+        "sharpe_ratio": 1.8143452062567564,
+        "sortino_ratio": 3.150849403555895,
+        "max_drawdown": -0.09392693650235064,
+        "calmar_ratio": 2.5195590461826853
+      },
+      "annualized_turnover": 10.771528158561507,
+      "cost_drag_bps": 53.85764079280753,
+      "rebal_percentage": 25.75250836120401,
+      "rebal_count": 77,
+      "weights_and_exposure": {
+        "aapl": 0.3152170803618615,
+        "spy": 0.6786203544169824,
+        "cash": 0.006162565221156109,
+        "min_cash": 0.0,
+        "max_cash": 0.30230648434189616
+      }
+    },
+    "har_rv_vol_targeted_15pct_daily_control": {
+      "name": "Control 1: HAR-RV Vol-Targeted 15% (Daily Control)",
+      "role": "control_primary",
+      "gross_metrics": {
+        "cumulative_return": 0.28618201280518685,
+        "cagr": 0.23629215387971225,
+        "annualized_mean": 0.22069100202854433,
+        "annualized_vol": 0.13045856908771536,
+        "sharpe_ratio": 1.8112428760493182,
+        "sortino_ratio": 3.129340726938347,
+        "max_drawdown": -0.09009558850844257,
+        "calmar_ratio": 2.622682839322039
+      },
+      "net_metrics": {
+        "cumulative_return": 0.27093082945622093,
+        "cagr": 0.2239253351664543,
+        "annualized_mean": 0.21061841480672033,
+        "annualized_vol": 0.1303727709452921,
+        "sharpe_ratio": 1.7175774783556557,
+        "sortino_ratio": 2.9591339621630417,
+        "max_drawdown": -0.09144150921474216,
+        "calmar_ratio": 2.448836825741642
+      },
+      "annualized_turnover": 20.145174443648045,
+      "cost_drag_bps": 100.72587221824024,
+      "rebal_percentage": 100.0,
+      "rebal_count": 299,
+      "weights_and_exposure": {
+        "aapl": 0.3150595719331849,
+        "spy": 0.6790107411625406,
+        "cash": 0.005929686904274534,
+        "min_cash": 0.0,
+        "max_cash": 0.30230648434189616
+      }
+    },
+    "buy_and_hold_spy": {
+      "name": "Control 2: SPY Buy-and-Hold",
+      "role": "control_market",
+      "gross_metrics": {
+        "cumulative_return": 0.22169023138747512,
+        "cagr": 0.18383623972706986,
+        "annualized_mean": 0.1764641205108687,
+        "annualized_vol": 0.12386926362169827,
+        "sharpe_ratio": 1.4841150609283764,
+        "sortino_ratio": 2.5345194221791014,
+        "max_drawdown": -0.08884972983911388,
+        "calmar_ratio": 2.069069203248613
+      },
+      "net_metrics": {
+        "cumulative_return": 0.22108582085870432,
+        "cagr": 0.18334260148998882,
+        "annualized_mean": 0.17604271582859446,
+        "annualized_vol": 0.1238361604334615,
+        "sharpe_ratio": 1.4805255657817393,
+        "sortino_ratio": 2.5277137145489323,
+        "max_drawdown": -0.08884972983911356,
+        "calmar_ratio": 2.0635133254989086
+      },
+      "annualized_turnover": 0.842809364548495,
+      "cost_drag_bps": 4.214046822742475,
+      "rebal_percentage": 100.0,
+      "rebal_count": 299,
+      "weights_and_exposure": {
+        "aapl": 0.0,
+        "spy": 1.0,
+        "cash": 0.0,
+        "min_cash": 0.0,
+        "max_cash": 0.0
+      }
+    },
+    "buy_and_hold_aapl": {
+      "name": "Control 3: AAPL Buy-and-Hold",
+      "role": "control_single_stock",
+      "gross_metrics": {
+        "cumulative_return": 0.5151281816715265,
+        "cagr": 0.41933340435181465,
+        "annualized_mean": 0.37956935165271966,
+        "annualized_vol": 0.24143882781348777,
+        "sharpe_ratio": 1.7368101400647578,
+        "sortino_ratio": 2.912686013564996,
+        "max_drawdown": -0.13798523953754432,
+        "calmar_ratio": 3.038972905777494
+      },
+      "net_metrics": {
+        "cumulative_return": 0.5143787655513938,
+        "cagr": 0.418741700608096,
+        "annualized_mean": 0.3791479469704454,
+        "annualized_vol": 0.24142286111629765,
+        "sharpe_ratio": 1.7344741035372815,
+        "sortino_ratio": 2.9085760447415794,
+        "max_drawdown": -0.13798523953754435,
+        "calmar_ratio": 3.0346847388278855
+      },
+      "annualized_turnover": 0.842809364548495,
+      "cost_drag_bps": 4.214046822742475,
+      "rebal_percentage": 100.0,
+      "rebal_count": 299,
+      "weights_and_exposure": {
+        "aapl": 1.0,
+        "spy": 0.0,
+        "cash": 0.0,
+        "min_cash": 0.0,
+        "max_cash": 0.0
+      }
+    },
+    "equal_weight_50_50": {
+      "name": "Control 4: 50/50 Equal-Weight Benchmark",
+      "role": "control_static_multi_asset",
+      "gross_metrics": {
+        "cumulative_return": 0.37124771980540605,
+        "cagr": 0.30485597952659904,
+        "annualized_mean": 0.27801673608179417,
+        "annualized_vol": 0.1537297553368044,
+        "sharpe_ratio": 1.983064234108057,
+        "sortino_ratio": 3.4548450144978364,
+        "max_drawdown": -0.10182279877740198,
+        "calmar_ratio": 2.9939854648177002
+      },
+      "net_metrics": {
+        "cumulative_return": 0.36954708830169203,
+        "cagr": 0.30349193488163784,
+        "annualized_mean": 0.2769652639102161,
+        "annualized_vol": 0.15370022297449218,
+        "sharpe_ratio": 1.9745705569471088,
+        "sortino_ratio": 3.4389075316774638,
+        "max_drawdown": -0.10197578382931878,
+        "calmar_ratio": 2.976117696624968
+      },
+      "annualized_turnover": 2.1029443431561265,
+      "cost_drag_bps": 10.514721715780635,
+      "rebal_percentage": 100.0,
+      "rebal_count": 299,
+      "weights_and_exposure": {
+        "aapl": 0.5,
+        "spy": 0.5,
+        "cash": 0.0,
+        "min_cash": 0.0,
+        "max_cash": 0.0
+      }
+    }
+  },
+  "primary_comparisons": {
+    "comparison_1_vs_daily_control": {
+      "description": "Champion vs Daily Control",
+      "turnover_reduction_pct": 46.530479600995136,
+      "cost_drag_savings_bps": 46.86823142543271,
+      "cagr_diff_bps": 127.29127378269922,
+      "sharpe_diff": 0.09676772790110078,
+      "max_dd_diff_bps": -24.85427287608477
+    },
+    "comparison_2_vs_spy_bh": {
+      "description": "Champion vs SPY Buy-and-Hold",
+      "cagr_diff_bps": 533.118610547354,
+      "vol_diff_bps": 65.99030030085898,
+      "sharpe_diff": 0.3338196404750171,
+      "max_dd_diff_bps": -50.77206663237077
+    },
+    "comparison_3_vs_equal_weight": {
+      "description": "Champion vs 50/50 Equal-Weight",
+      "cagr_diff_bps": -668.3747233691362,
+      "vol_diff_bps": -232.65032510944778,
+      "sharpe_diff": -0.16022535069035237,
+      "max_dd_diff_bps": 80.48847326968145
+    }
+  }
+}

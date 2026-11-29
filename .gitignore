@@ -220,6 +220,12 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local data
-data/
+data/*
+!data/staging/
+data/staging/**/*
+!data/staging/**/
+!data/staging/**/*.py
+!data/staging/**/*.md
+!data/staging/**/*.json
 *.bak
 opencode.jsonc

@@ -1,0 +1,48 @@
+{
+  "execution_timestamp_utc": "2026-10-26T16:55:35.265422+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P2.2: HAR-RV Model Fitting and Walk-Forward Evaluation",
+  "scope": "Tier 2 Development Window Only",
+  "tier3_status": "SEALED",
+  "software_environment": {
+    "python_version": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.2.6",
+    "pandas_version": "3.0.6",
+    "scipy_version": "scipy.stats"
+  },
+  "input_hashes": {
+    "volatility_series_p2_1": "b735d6c0d983126f4cc7abf4f181743d9244933fc35b9a17982156807126711d",
+    "benchmark_metrics_p2_1": "7cd56fefe357cd23771b42909c8f30dedbca41e5ad23c2d845e89860ea30bb2a",
+    "benchmark_predictions_p2_1": "7361ab29e2a0d2dcb92362e4b58d133f565ff899a565109853f97ad7ddd61930",
+    "build_staged_volatility_p2_1": "d351d4fcbab4cb4ed50ad129cde0bfda4cea646eaac081b12011a591a282d1fc",
+    "manifest_p2_1": "5525f1f3d2a0329f79917ec7633d4803685927991d2d2a5292384027971cc887",
+    "verification_report_p2_1v": "55b5fae06f2654dff95ae3d39d0a6d2d81e1e3d0e835a59b141a8ae4c00d2def",
+    "protected_report": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d",
+    "canonical_raw": "cf3ffaddc05fc46ab57279b4787825c0893fa8a3201e99d6f8e8e7b409e3b5e9",
+    "canonical_features": "9fdd9e31a96753ee8b2a5de7bdef29d080059eb057e4e280e6897c1e9377bc8f",
+    "partition_masks": "cef5c96d637f148fc0b8e4c08911fd7894aaed7ae7e1af1700830e3346f04dbc"
+  },
+  "model_specifications": {
+    "har_rv_vol": {
+      "formula": "sigma(t+1) = beta_0 + beta_d * sigma_d(t) + beta_w * sigma_w(t) + beta_m * sigma_m(t)",
+      "features": {
+        "sigma_d": "Observable daily Garman-Klass volatility at session t Close",
+        "sigma_w": "5-session rolling mean of daily Garman-Klass volatility through session t Close",
+        "sigma_m": "22-session rolling mean of daily Garman-Klass volatility through session t Close"
+      },
+      "estimation": "Ordinary Least Squares (OLS) expanding window refit at each step",
+      "safeguard_floor": 1e-06
+    },
+    "har_rv_var": {
+      "formula": "var(t+1) = alpha_0 + alpha_d * var_d(t) + alpha_w * var_w(t) + alpha_m * var_m(t)",
+      "estimation": "OLS on variance scale",
+      "safeguard_floor": 1e-12
+    }
+  },
+  "output_artifacts": {
+    "predictions": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_2\\har_rv_predictions_p2_2.parquet",
+    "metrics": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_2\\har_rv_metrics_p2_2.json",
+    "script": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_2\\fit_har_rv_p2_2.py"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "gate": "P2.5",
+  "title": "Final Holdout Evaluation of the Frozen Champion",
+  "timestamp": "2026-10-26T23:15:27.209303",
+  "input_artifacts": {
+    "protocol_json": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\holdout_protocol_p2_5.json",
+      "sha256": "644a91748e103e5fcd779e6b97b06cc2e55bc08838e92128ae005db58b727fc0"
+    },
+    "protocol_md": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\holdout_protocol_p2_5.md",
+      "sha256": "1cb70a9cef0f2ddb48e6eabd9647361b59e0fefc8047d35d2580cc80b026ab16"
+    },
+    "p2_4_script": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\run_turnover_experiments_p2_4.py",
+      "sha256": "f0b6bec90322337a83a1e488375a9e1f843d937cc2ecdc1d3983469a327474dd"
+    },
+    "p2_4_returns": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\portfolio_returns_p2_4.parquet",
+      "sha256": "b25953ef5eb948cf3efec5d1dfe2881393a0f0cb11de95091de9c68e25630c40"
+    },
+    "p2_4_metrics": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\portfolio_metrics_p2_4.json",
+      "sha256": "47cff56fa9f13c5ec3f1f330326d4d2a7f083e2b286f9b35827087b88497601b"
+    },
+    "p2_4_audit_report": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\audit_report_p2_4.md",
+      "sha256": "f93734a9dfaec2b8803a97fb8e9da6be6c6ce45e029a97c809b7f83eb91b1e27"
+    },
+    "p2_4v_report": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\verification_report_p2_4v.md",
+      "sha256": "5eaa2b09b2c84915eff1ef58ce67c9959f55a0ee000276768443f63ef5714931"
+    },
+    "canonical_raw": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\raw\\market_raw.parquet",
+      "sha256": "cf3ffaddc05fc46ab57279b4787825c0893fa8a3201e99d6f8e8e7b409e3b5e9"
+    },
+    "canonical_features": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\processed\\market_features.parquet",
+      "sha256": "9fdd9e31a96753ee8b2a5de7bdef29d080059eb057e4e280e6897c1e9377bc8f"
+    },
+    "protected_baseline": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\reports\\baseline_validation_metrics.json",
+      "sha256": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d"
+    }
+  },
+  "output_artifacts": {
+    "protocol_json": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\holdout_protocol_p2_5.json",
+      "sha256": "644a91748e103e5fcd779e6b97b06cc2e55bc08838e92128ae005db58b727fc0"
+    },
+    "protocol_md": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\holdout_protocol_p2_5.md",
+      "sha256": "1cb70a9cef0f2ddb48e6eabd9647361b59e0fefc8047d35d2580cc80b026ab16"
+    },
+    "run_script": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\run_holdout_evaluation_p2_5.py",
+      "sha256": "2e5826b5f553035cb58349523216b883b4812042dbfd7c265d400842b206a0e8"
+    },
+    "returns_parquet": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\holdout_returns_p2_5.parquet",
+      "sha256": "03a343a5d34336c8578339cf30a6a7bdfda16f28d8a3f1abb2564d6f4c92e0ab"
+    },
+    "metrics_json": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\holdout_metrics_p2_5.json",
+      "sha256": "a4615ddecb5f818b8876b57dc94a50284997e642408688ffc3f5e5ea1459fd2a"
+    },
+    "audit_report": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_5\\audit_report_p2_5.md",
+      "sha256": "ce8b89af7532de37539e33173a5ab3b32141d672dda51c8a6513a6474c055b05"
+    }
+  }
+}

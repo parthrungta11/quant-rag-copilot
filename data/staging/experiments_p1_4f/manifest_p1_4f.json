@@ -1,0 +1,45 @@
+{
+  "execution_timestamp_utc": "2026-10-26T14:06:31.205803+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P1.4F: Executable Excess-Return Feasibility",
+  "scope": "Tier 2 Development Window Only",
+  "tier3_status": "SEALED",
+  "decision_timing": {
+    "decision_cutoff": "Session t Close (16:00:00 ET)",
+    "hypothetical_entry": "Session t+1 Open (09:30:00 ET)",
+    "hypothetical_exit": "Session t+1 Close (16:00:00 ET)",
+    "unobservable_prices_excluded_from_features": "Session t+1 Open and Close"
+  },
+  "target_tracks": {
+    "track_a": {
+      "name": "r_aapl_intraday(t+1)",
+      "formula": "Close_AAPL(t+1) / Open_AAPL(t+1) - 1.0",
+      "valid_observations": 750,
+      "missing_observations": 0,
+      "mean": 0.0010321528384865492,
+      "std": 0.014892577577399407,
+      "min": -0.07648633643660763,
+      "max": 0.1564408818417744
+    },
+    "track_b": {
+      "name": "r_excess(t+1)",
+      "formula": "r_aapl_intraday(t+1) - beta_t * r_spy_intraday(t+1)",
+      "beta_estimation": "OLS slope on historical intraday returns, rolling 252-session window, min 126 observations",
+      "beta_summary_tier2": {
+        "mean": 1.1900748278916364,
+        "std": 0.13052284427889055,
+        "min": 0.9250494242221918,
+        "max": 1.364172320273715,
+        "missing": 0
+      },
+      "valid_observations": 750,
+      "missing_observations": 0,
+      "mean": 0.0006123877654917497,
+      "std": 0.00970314328191446,
+      "min": -0.03626781642590322,
+      "max": 0.06407650379898837,
+      "variance_reduction_vs_track_a": 0.5754927158165403,
+      "volatility_reduction_vs_track_a": 0.34845776485061253
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "execution_timestamp_utc": "2026-10-26T14:25:30.158899+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P2.1: Range-Based Volatility Targets and Baseline Benchmarks",
+  "scope": "Tier 2 Development Window Only",
+  "tier3_status": "SEALED",
+  "input_hashes": {
+    "aapl_raw": "cf7853239c2e4c5bf5580276b866ba847bf845fe228a2635d6a353eebb8a3c0a",
+    "spy_raw": "25f63ad3314ee9521ab48c2a1049d2f3f410d82914e69709f9104ebb0b16c040",
+    "qqq_raw": "4d67560c893381a3d70c43044e1fa77605d93e2804141a4a660801eb14d15f38",
+    "vix_raw": "ad4ad76c92c234b1a1d71ea4b46cfd25ffaea5b0ad4aab494dc9cc1ecea9c781",
+    "features": "998b0d9368bdd805e1c2cc134cc6346074580c519fc01b5fc5f9b04da319d88e",
+    "masks": "cef5c96d637f148fc0b8e4c08911fd7894aaed7ae7e1af1700830e3346f04dbc",
+    "protected_report": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d"
+  },
+  "estimator_definitions": {
+    "garman_klass": {
+      "formula": "0.5 * (ln(High/Low))^2 - (2*ln(2) - 1) * (ln(Close/Open))^2",
+      "variance_units": "squared log return",
+      "volatility_units": "log return (square root of variance)",
+      "safeguards": "Non-negative clipping floor at 0.0; 0 negative values found across dataset"
+    },
+    "yang_zhang": {
+      "formula": "var_overnight + k * var_open_close + (1 - k) * var_rs",
+      "window": 20,
+      "k_weight_formula": "0.34 / (1.34 + (window + 1)/(window - 1))",
+      "safeguards": "Requires 20-session trailing history; indices 0-19 marked burn_in_insufficient_history"
+    }
+  },
+  "output_artifacts": {
+    "volatility_series": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_1\\volatility_series_p2_1.parquet",
+    "diagnostics": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_1\\diagnostics_p2_1.json",
+    "benchmark_predictions": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_1\\benchmark_predictions_p2_1.parquet",
+    "benchmark_metrics": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_1\\benchmark_metrics_p2_1.json"
+  }
+}

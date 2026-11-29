@@ -1,0 +1,215 @@
+{
+  "acquisition_timestamp_utc": "2026-10-25T07:58:11.644428+00:00",
+  "requested_date_range": {
+    "start": "2021-01-01",
+    "end": "2026-10-19"
+  },
+  "source": "Yahoo Finance (yfinance)",
+  "retrieval_parameters": {
+    "interval": "1d",
+    "auto_adjust": true
+  },
+  "instruments": {
+    "AAPL": {
+      "ticker": "AAPL",
+      "staging_file": "data\\staging\\market_5y\\aapl_5y_raw.parquet",
+      "sha256": "cf7853239c2e4c5bf5580276b866ba847bf845fe228a2635d6a353eebb8a3c0a",
+      "row_count": 1455,
+      "actual_date_range": {
+        "min": "2021-01-04",
+        "max": "2026-10-19"
+      },
+      "index_monotonic": true,
+      "index_has_duplicates": false,
+      "columns": [
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "dtypes": {
+        "Close": "float64",
+        "High": "float64",
+        "Low": "float64",
+        "Open": "float64",
+        "Volume": "int64"
+      },
+      "null_counts": {
+        "Close": 0,
+        "High": 0,
+        "Low": 0,
+        "Open": 0,
+        "Volume": 0
+      },
+      "invalid_non_positive_prices": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0
+      },
+      "high_less_than_low_violations": 0,
+      "negative_volume_violations": 0,
+      "zero_volume_count": 0,
+      "retrieval_duration_seconds": 6.087053,
+      "asset_class_notes": "Cash equity / ETF with continuous dividend/split auto-adjustment."
+    },
+    "SPY": {
+      "ticker": "SPY",
+      "staging_file": "data\\staging\\market_5y\\spy_5y_raw.parquet",
+      "sha256": "25f63ad3314ee9521ab48c2a1049d2f3f410d82914e69709f9104ebb0b16c040",
+      "row_count": 1455,
+      "actual_date_range": {
+        "min": "2021-01-04",
+        "max": "2026-10-19"
+      },
+      "index_monotonic": true,
+      "index_has_duplicates": false,
+      "columns": [
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "dtypes": {
+        "Close": "float64",
+        "High": "float64",
+        "Low": "float64",
+        "Open": "float64",
+        "Volume": "int64"
+      },
+      "null_counts": {
+        "Close": 0,
+        "High": 0,
+        "Low": 0,
+        "Open": 0,
+        "Volume": 0
+      },
+      "invalid_non_positive_prices": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0
+      },
+      "high_less_than_low_violations": 0,
+      "negative_volume_violations": 0,
+      "zero_volume_count": 0,
+      "retrieval_duration_seconds": 0.704779,
+      "asset_class_notes": "Cash equity / ETF with continuous dividend/split auto-adjustment."
+    },
+    "QQQ": {
+      "ticker": "QQQ",
+      "staging_file": "data\\staging\\market_5y\\qqq_5y_raw.parquet",
+      "sha256": "4d67560c893381a3d70c43044e1fa77605d93e2804141a4a660801eb14d15f38",
+      "row_count": 1455,
+      "actual_date_range": {
+        "min": "2021-01-04",
+        "max": "2026-10-19"
+      },
+      "index_monotonic": true,
+      "index_has_duplicates": false,
+      "columns": [
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "dtypes": {
+        "Close": "float64",
+        "High": "float64",
+        "Low": "float64",
+        "Open": "float64",
+        "Volume": "int64"
+      },
+      "null_counts": {
+        "Close": 0,
+        "High": 0,
+        "Low": 0,
+        "Open": 0,
+        "Volume": 0
+      },
+      "invalid_non_positive_prices": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0
+      },
+      "high_less_than_low_violations": 0,
+      "negative_volume_violations": 0,
+      "zero_volume_count": 0,
+      "retrieval_duration_seconds": 0.701632,
+      "asset_class_notes": "Cash equity / ETF with continuous dividend/split auto-adjustment."
+    },
+    "VIX": {
+      "ticker": "^VIX",
+      "staging_file": "data\\staging\\market_5y\\vix_5y_raw.parquet",
+      "sha256": "ad4ad76c92c234b1a1d71ea4b46cfd25ffaea5b0ad4aab494dc9cc1ecea9c781",
+      "row_count": 1457,
+      "actual_date_range": {
+        "min": "2021-01-04",
+        "max": "2026-10-19"
+      },
+      "index_monotonic": true,
+      "index_has_duplicates": false,
+      "columns": [
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "dtypes": {
+        "Close": "float64",
+        "High": "float64",
+        "Low": "float64",
+        "Open": "float64",
+        "Volume": "int64"
+      },
+      "null_counts": {
+        "Close": 0,
+        "High": 0,
+        "Low": 0,
+        "Open": 0,
+        "Volume": 0
+      },
+      "invalid_non_positive_prices": {
+        "Open": 0,
+        "High": 0,
+        "Low": 0,
+        "Close": 0
+      },
+      "high_less_than_low_violations": 0,
+      "negative_volume_violations": 0,
+      "zero_volume_count": 1457,
+      "retrieval_duration_seconds": 0.654494,
+      "asset_class_notes": "Annualized implied volatility index percentage points (not an equity/ETF). Trading volume is not applicable (zero/NaN expected)."
+    }
+  },
+  "calendar_analysis": {
+    "trading_days_per_instrument": {
+      "AAPL": 1455,
+      "SPY": 1455,
+      "QQQ": 1455,
+      "VIX": 1457
+    },
+    "equity_market_calendar_match": true,
+    "discrepancies": {
+      "spy_days_missing_from_aapl": [],
+      "aapl_days_missing_from_spy": [],
+      "qqq_days_missing_from_spy": [],
+      "vix_days_missing_from_spy": [
+        "2026-05-25",
+        "2026-09-07"
+      ],
+      "spy_days_missing_from_vix": []
+    }
+  },
+  "canonical_aapl_overlap_verification": {
+    "canonical_row_count": 500,
+    "staged_overlap_row_count": 500,
+    "index_bitwise_match": true,
+    "max_close_price_diff": 6.103515625e-05
+  }
+}
