@@ -69,8 +69,13 @@ class LocalBGEEmbedder:
         if self._tokenizer is not None and self._model is not None:
             return
         logger.info("Loading local embedding model %s on %s...", self.model_name, self.device)
-        self._tokenizer = AutoTokenizer.from_pretrained(self.model_name)
-        self._model = AutoModel.from_pretrained(self.model_name)
+        try:
+            self._tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+            self._model = AutoModel.from_pretrained(self.model_name)
+        except OSError:
+            logger.info("Falling back to local_files_only=True for %s.", self.model_name)
+            self._tokenizer = AutoTokenizer.from_pretrained(self.model_name, local_files_only=True)
+            self._model = AutoModel.from_pretrained(self.model_name, local_files_only=True)
         self._model.to(self.device)
         self._model.eval()
         hidden_size = getattr(self._model.config, "hidden_size", DEFAULT_VECTOR_SIZE)
@@ -237,6 +242,7 @@ def chunk_filings_df(
             chunks.append(
                 {
                     "chunk_id": chunk_id,
+                    "accession_number": accession,
                     "ticker": ticker,
                     "form_type": str(row["form_type"]).upper(),
                     "filing_date": str(row["filing_date"]),
