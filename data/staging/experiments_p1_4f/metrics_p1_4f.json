@@ -1,0 +1,183 @@
+{
+  "execution_timestamp_utc": "2026-10-26T14:07:32.628015+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P1.4F: Executable Excess-Return Target Feasibility Test",
+  "scope": "Tier 2 Development Window (750 sessions)",
+  "tier3_status": "SEALED",
+  "input_hashes": {
+    "aapl_raw": "cf7853239c2e4c5bf5580276b866ba847bf845fe228a2635d6a353eebb8a3c0a",
+    "spy_raw": "25f63ad3314ee9521ab48c2a1049d2f3f410d82914e69709f9104ebb0b16c040",
+    "features": "998b0d9368bdd805e1c2cc134cc6346074580c519fc01b5fc5f9b04da319d88e",
+    "masks": "cef5c96d637f148fc0b8e4c08911fd7894aaed7ae7e1af1700830e3346f04dbc",
+    "protected_report": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d"
+  },
+  "primary_diagnostic_rule": "R2_vs_zero > 0.0 indicates outperformance relative to zero baseline",
+  "results_by_track": {
+    "track_a": {
+      "target_track": "track_a",
+      "target_name": "Track A (AAPL Intraday Return)",
+      "n_observations": 750,
+      "missing_targets": 0,
+      "target_mean": 0.0010321528384865492,
+      "target_std": 0.014882645880677975,
+      "target_mse_zero": 0.00022255848789165693,
+      "target_rmse_zero": 0.014918394279936997,
+      "models": {
+        "zero_drift": {
+          "mae": 0.010119793621624136,
+          "mse": 0.00022255848789165693,
+          "rmse": 0.014918394279936997,
+          "r2_vs_zero": 0.0,
+          "linear_ic": 0.0,
+          "linear_ic_hac_se": 0.0,
+          "linear_ic_t_stat": 0.0,
+          "linear_ic_p_val": 1.0,
+          "rank_ic": 0.0,
+          "rank_ic_p_val": 1.0,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "pred_mean": 0.0,
+          "pred_std": 0.0,
+          "volatility_ratio": 0.0
+        },
+        "ridge": {
+          "mae": 0.010144692745272828,
+          "mse": 0.0002255561070498607,
+          "rmse": 0.015018525461904065,
+          "r2_vs_zero": -0.013468905125123998,
+          "linear_ic": -0.030673342651049637,
+          "linear_ic_hac_se": 0.060760684735131,
+          "linear_ic_t_stat": -0.5048222018030473,
+          "linear_ic_p_val": 0.6136837205911692,
+          "rank_ic": 0.02721199523705461,
+          "rank_ic_p_val": 0.4568002657574027,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 2.9976191582037997e-06,
+            "hac_standard_error": 3.1388643946832684e-06,
+            "dm_statistic": 0.9550011664349962,
+            "p_value": 0.3395771070901712,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false,
+            "p_value_holm_bonferroni": 1.0
+          },
+          "pred_mean": 0.0012205071942505807,
+          "pred_std": 0.001601623401539511,
+          "volatility_ratio": 0.10761684544405416
+        },
+        "hgb": {
+          "mae": 0.010187559568328553,
+          "mse": 0.00022357945397334178,
+          "rmse": 0.01495257348998298,
+          "r2_vs_zero": -0.004587405725823723,
+          "linear_ic": 0.035197505238013176,
+          "linear_ic_hac_se": 0.044716561453803684,
+          "linear_ic_t_stat": 0.7871245930744347,
+          "linear_ic_p_val": 0.43120893411306427,
+          "rank_ic": 0.010067260635608317,
+          "rank_ic_p_val": 0.7831238650976956,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 1.0209660816848576e-06,
+            "hac_standard_error": 3.056170566718621e-06,
+            "dm_statistic": 0.3340671141863193,
+            "p_value": 0.7383289149662882,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false,
+            "p_value_holm_bonferroni": 0.7383289149662882
+          },
+          "pred_mean": 0.0009899742597913072,
+          "pred_std": 0.0020597117223493124,
+          "volatility_ratio": 0.13839687773686937
+        }
+      }
+    },
+    "track_b": {
+      "target_track": "track_b",
+      "target_name": "Track B (Excess Intraday Return vs SPY)",
+      "n_observations": 750,
+      "missing_targets": 0,
+      "target_mean": 0.0006123877654917497,
+      "target_std": 0.009696672362033752,
+      "target_mse_zero": 9.440047367195321e-05,
+      "target_rmse_zero": 0.009715990617119452,
+      "models": {
+        "zero_drift": {
+          "mae": 0.00708812262475125,
+          "mse": 9.440047367195321e-05,
+          "rmse": 0.009715990617119452,
+          "r2_vs_zero": 0.0,
+          "linear_ic": 0.0,
+          "linear_ic_hac_se": 0.0,
+          "linear_ic_t_stat": 0.0,
+          "linear_ic_p_val": 1.0,
+          "rank_ic": 0.0,
+          "rank_ic_p_val": 1.0,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "pred_mean": 0.0,
+          "pred_std": 0.0,
+          "volatility_ratio": 0.0
+        },
+        "ridge": {
+          "mae": 0.007147875971254277,
+          "mse": 9.569584435150062e-05,
+          "rmse": 0.009782425279627778,
+          "r2_vs_zero": -0.013722078175676167,
+          "linear_ic": 0.00683478252116366,
+          "linear_ic_hac_se": 0.04344981850788741,
+          "linear_ic_t_stat": 0.1573029015051685,
+          "linear_ic_p_val": 0.8750061336578991,
+          "rank_ic": 0.0171942279008496,
+          "rank_ic_p_val": 0.6382602339921751,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 1.2953706795474153e-06,
+            "hac_standard_error": 1.4124114044350676e-06,
+            "dm_statistic": 0.9171341122564315,
+            "p_value": 0.3590723676715397,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false,
+            "p_value_holm_bonferroni": 0.7181447353430794
+          },
+          "pred_mean": 0.0011786415568197184,
+          "pred_std": 0.001229949183524646,
+          "volatility_ratio": 0.12684239887699783
+        },
+        "hgb": {
+          "mae": 0.007140543656694869,
+          "mse": 9.617992159743945e-05,
+          "rmse": 0.00980713625873728,
+          "r2_vs_zero": -0.01884998937261595,
+          "linear_ic": 0.004177340386011631,
+          "linear_ic_hac_se": 0.03803258844688946,
+          "linear_ic_t_stat": 0.10983581598305019,
+          "linear_ic_p_val": 0.9125395858261391,
+          "rank_ic": 0.03481727078625917,
+          "rank_ic_p_val": 0.3409912320931898,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 1.7794479254862405e-06,
+            "hac_standard_error": 1.276383996151152e-06,
+            "dm_statistic": 1.394132119214941,
+            "p_value": 0.16327771155131865,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false,
+            "p_value_holm_bonferroni": 0.6531108462052746
+          },
+          "pred_mean": 0.000895270498498031,
+          "pred_std": 0.0014813688276828307,
+          "volatility_ratio": 0.15277084471606636
+        }
+      }
+    }
+  }
+}

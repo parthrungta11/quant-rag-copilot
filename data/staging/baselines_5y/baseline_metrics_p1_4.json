@@ -1,0 +1,347 @@
+{
+  "evaluation_timestamp_utc": "2026-10-25T16:39:29.205106+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Three-Tier Validation Protocol \u2014 Phase 1 Gate P1.4",
+  "evaluation_scope": "Tier 2 Development Only (750 sessions: 2022-08-05 to 2025-08-01)",
+  "tier3_status": "SEALED AND UNTOUCHED (Zero holdout evaluation performed)",
+  "input_hashes": {
+    "features_parquet": "998b0d9368bdd805e1c2cc134cc6346074580c519fc01b5fc5f9b04da319d88e",
+    "masks_parquet": "cef5c96d637f148fc0b8e4c08911fd7894aaed7ae7e1af1700830e3346f04dbc",
+    "protected_report": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d"
+  },
+  "model_configurations": {
+    "zero_drift": "Predicts 0.0 unconditionally (driftless random walk)",
+    "momentum_lag": "Predicts the strictly backward-looking return of the same horizon realized at decision close t",
+    "ridge": "Ridge(alpha=10.0, random_state=42) on StandardScaler(X_train)",
+    "hgb": "HistGradientBoostingRegressor(max_depth=3, min_samples_leaf=15, learning_rate=0.03, max_iter=50, l2_regularization=1.0, random_state=42)"
+  },
+  "results_by_horizon": {
+    "h1": {
+      "horizon_days": 1,
+      "target_column": "target_return_1d",
+      "n_decisions": 750,
+      "evaluation_start_date": "2022-08-05",
+      "evaluation_end_date": "2025-08-01",
+      "models": {
+        "zero_drift": {
+          "mae": 0.012082443662242152,
+          "rmse": 0.01758998657938,
+          "directional_accuracy_strict": 0.0,
+          "directional_accuracy_binary": 0.464,
+          "directional_accuracy_half_credit": 0.5,
+          "linear_ic": 0.0,
+          "linear_ic_hac_se": 0.0,
+          "linear_ic_t_stat": 0.0,
+          "linear_ic_p_val": 1.0,
+          "rank_ic": 0.0,
+          "rank_ic_p_val": 1.0,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": false
+          },
+          "pred_mean": 0.0,
+          "pred_std": 0.0,
+          "pred_min": 0.0,
+          "pred_max": 0.0
+        },
+        "momentum_lag": {
+          "mae": 0.01691867430499229,
+          "rmse": 0.024749455535203444,
+          "directional_accuracy_strict": 0.508,
+          "directional_accuracy_binary": 0.5106666666666667,
+          "directional_accuracy_half_credit": 0.5093333333333333,
+          "linear_ic": 0.00947040353850921,
+          "linear_ic_hac_se": 0.07454188553574108,
+          "linear_ic_t_stat": 0.12704808136317366,
+          "linear_ic_p_val": 0.8989023434258798,
+          "rank_ic": 0.04429463582043183,
+          "rank_ic_p_val": 0.22565406075553576,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.00030312792142624394,
+            "hac_standard_error": 7.272783347550638e-05,
+            "dm_statistic": 4.167976783308591,
+            "p_value": 3.073152266064305e-05,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": true
+          },
+          "pred_mean": 0.0004404361495432849,
+          "pred_std": 0.01758367388241689,
+          "pred_min": -0.09245611221219108,
+          "pred_max": 0.1532885035937399
+        },
+        "ridge": {
+          "mae": 0.012551315114620433,
+          "rmse": 0.018202875063150985,
+          "directional_accuracy_strict": 0.49466666666666664,
+          "directional_accuracy_binary": 0.496,
+          "directional_accuracy_half_credit": 0.49466666666666664,
+          "linear_ic": -0.10844747301861363,
+          "linear_ic_hac_se": 0.060598725311194465,
+          "linear_ic_t_stat": -1.7895999043164694,
+          "linear_ic_p_val": 0.07351825390246325,
+          "rank_ic": -0.06563759271136548,
+          "rank_ic_p_val": 0.07241520924276756,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 2.1937032701915567e-05,
+            "hac_standard_error": 6.811378264816037e-06,
+            "dm_statistic": 3.220645198231117,
+            "p_value": 0.001279023843115512,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": true
+          },
+          "pred_mean": 0.0011770381950360438,
+          "pred_std": 0.0031174085503776327,
+          "pred_min": -0.010427330467651546,
+          "pred_max": 0.01357348062969806
+        },
+        "hgb": {
+          "mae": 0.012194290328710233,
+          "rmse": 0.017798434060449942,
+          "directional_accuracy_strict": 0.5173333333333333,
+          "directional_accuracy_binary": 0.5186666666666667,
+          "directional_accuracy_half_credit": 0.5173333333333333,
+          "linear_ic": -0.012978556532141989,
+          "linear_ic_hac_se": 0.0693332222669346,
+          "linear_ic_t_stat": -0.18719101907847624,
+          "linear_ic_p_val": 0.8515108661192525,
+          "rank_ic": 0.025652852898603216,
+          "rank_ic_p_val": 0.4830060298749857,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 7.376627141416253e-06,
+            "hac_standard_error": 6.103297837049685e-06,
+            "dm_statistic": 1.2086297176318193,
+            "p_value": 0.22680513404198122,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": false
+          },
+          "pred_mean": 0.0007149485432416231,
+          "pred_std": 0.0025211677889173155,
+          "pred_min": -0.014414469138840409,
+          "pred_max": 0.014527689954736854
+        }
+      }
+    },
+    "h3": {
+      "horizon_days": 3,
+      "target_column": "target_return_3d",
+      "n_decisions": 750,
+      "evaluation_start_date": "2022-08-05",
+      "evaluation_end_date": "2025-08-01",
+      "models": {
+        "zero_drift": {
+          "mae": 0.022399212841272286,
+          "rmse": 0.030672570511431754,
+          "directional_accuracy_strict": 0.0,
+          "directional_accuracy_binary": 0.44666666666666666,
+          "directional_accuracy_half_credit": 0.5,
+          "linear_ic": 0.0,
+          "linear_ic_hac_se": 0.0,
+          "linear_ic_t_stat": 0.0,
+          "linear_ic_p_val": 1.0,
+          "rank_ic": 0.0,
+          "rank_ic_p_val": 1.0,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": false
+          },
+          "pred_mean": 0.0,
+          "pred_std": 0.0,
+          "pred_min": 0.0,
+          "pred_max": 0.0
+        },
+        "momentum_lag": {
+          "mae": 0.03289441339175263,
+          "rmse": 0.04520920356133208,
+          "directional_accuracy_strict": 0.5333333333333333,
+          "directional_accuracy_binary": 0.5333333333333333,
+          "directional_accuracy_half_credit": 0.534,
+          "linear_ic": -0.09086442595436765,
+          "linear_ic_hac_se": 0.055845747330279,
+          "linear_ic_t_stat": -1.6270607933131174,
+          "linear_ic_p_val": 0.1037241868571972,
+          "rank_ic": -0.027789574737021754,
+          "rank_ic_p_val": 0.4472986856474933,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.001103065504871209,
+            "hac_standard_error": 0.00019888120961435637,
+            "dm_statistic": 5.546353559545041,
+            "p_value": 2.9168870874229924e-08,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": true
+          },
+          "pred_mean": 0.0014573508984136025,
+          "pred_std": 0.030575543495162786,
+          "pred_min": -0.1895126686217532,
+          "pred_max": 0.1492286281102413
+        },
+        "ridge": {
+          "mae": 0.02396482282854408,
+          "rmse": 0.03235048053497001,
+          "directional_accuracy_strict": 0.4866666666666667,
+          "directional_accuracy_binary": 0.4866666666666667,
+          "directional_accuracy_half_credit": 0.4866666666666667,
+          "linear_ic": -0.04618472920844489,
+          "linear_ic_hac_se": 0.06178021416723553,
+          "linear_ic_t_stat": -0.7475650551068899,
+          "linear_ic_p_val": 0.4547225492963052,
+          "rank_ic": -0.0453997607106857,
+          "rank_ic_p_val": 0.21427706206803399,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.00010574700906472039,
+            "hac_standard_error": 3.9728640209051825e-05,
+            "dm_statistic": 2.661732405344869,
+            "p_value": 0.007773965362487978,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": true
+          },
+          "pred_mean": 0.004062863744450723,
+          "pred_std": 0.008727011025390334,
+          "pred_min": -0.028834869759691465,
+          "pred_max": 0.03962819714949565
+        },
+        "hgb": {
+          "mae": 0.022501615793915002,
+          "rmse": 0.030709575978391055,
+          "directional_accuracy_strict": 0.5306666666666666,
+          "directional_accuracy_binary": 0.532,
+          "directional_accuracy_half_credit": 0.5306666666666666,
+          "linear_ic": 0.06974360199292029,
+          "linear_ic_hac_se": 0.07053875942077961,
+          "linear_ic_t_stat": 0.9887273686922103,
+          "linear_ic_p_val": 0.3227965484961399,
+          "rank_ic": -0.027278398717153273,
+          "rank_ic_p_val": 0.45570215738222886,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 2.2714749938201536e-06,
+            "hac_standard_error": 2.184905042855285e-05,
+            "dm_statistic": 0.10396218367694995,
+            "p_value": 0.9171993589551257,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": false
+          },
+          "pred_mean": 0.0016078194817301572,
+          "pred_std": 0.005111918017899764,
+          "pred_min": -0.028616013390914873,
+          "pred_max": 0.021638439458221432
+        }
+      }
+    },
+    "h5": {
+      "horizon_days": 5,
+      "target_column": "target_return_5d",
+      "n_decisions": 750,
+      "evaluation_start_date": "2022-08-05",
+      "evaluation_end_date": "2025-08-01",
+      "models": {
+        "zero_drift": {
+          "mae": 0.029662423148910353,
+          "rmse": 0.03884772282419065,
+          "directional_accuracy_strict": 0.0,
+          "directional_accuracy_binary": 0.4573333333333333,
+          "directional_accuracy_half_credit": 0.5,
+          "linear_ic": 0.0,
+          "linear_ic_hac_se": 0.0,
+          "linear_ic_t_stat": 0.0,
+          "linear_ic_p_val": 1.0,
+          "rank_ic": 0.0,
+          "rank_ic_p_val": 1.0,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": false
+          },
+          "pred_mean": 0.0,
+          "pred_std": 0.0,
+          "pred_min": 0.0,
+          "pred_max": 0.0
+        },
+        "momentum_lag": {
+          "mae": 0.04255520297644864,
+          "rmse": 0.057545662421084526,
+          "directional_accuracy_strict": 0.5253333333333333,
+          "directional_accuracy_binary": 0.5253333333333333,
+          "directional_accuracy_half_credit": 0.5253333333333333,
+          "linear_ic": -0.11320960570093379,
+          "linear_ic_hac_se": 0.07318678651853687,
+          "linear_ic_t_stat": -1.5468585394476895,
+          "linear_ic_p_val": 0.12189736055551803,
+          "rank_ic": -0.026817484119971764,
+          "rank_ic_p_val": 0.46335476942276876,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.0018023576948562768,
+            "hac_standard_error": 0.00036757347798857233,
+            "dm_statistic": 4.903394294711086,
+            "p_value": 9.419464104265529e-07,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": true
+          },
+          "pred_mean": 0.0024979500304040253,
+          "pred_std": 0.03836575817002891,
+          "pred_min": -0.22747431790832606,
+          "pred_max": 0.17236978480300325
+        },
+        "ridge": {
+          "mae": 0.031852111272633585,
+          "rmse": 0.041546952762641684,
+          "directional_accuracy_strict": 0.5146666666666667,
+          "directional_accuracy_binary": 0.5146666666666667,
+          "directional_accuracy_half_credit": 0.5146666666666667,
+          "linear_ic": 0.013740127510260464,
+          "linear_ic_hac_se": 0.07321702994207666,
+          "linear_ic_t_stat": 0.1876630002764457,
+          "linear_ic_p_val": 0.8511408363919757,
+          "rank_ic": 0.020666618073987685,
+          "rank_ic_p_val": 0.5720091648906611,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 0.00021700371523603702,
+            "hac_standard_error": 0.00010209246125517189,
+            "dm_statistic": 2.125560619933079,
+            "p_value": 0.03353986152081467,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": true
+          },
+          "pred_mean": 0.006169256933775882,
+          "pred_std": 0.015033048489619921,
+          "pred_min": -0.04263345411746854,
+          "pred_max": 0.06777841486799918
+        },
+        "hgb": {
+          "mae": 0.030199752602350863,
+          "rmse": 0.03960005048850523,
+          "directional_accuracy_strict": 0.5066666666666667,
+          "directional_accuracy_binary": 0.5066666666666667,
+          "directional_accuracy_half_credit": 0.5066666666666667,
+          "linear_ic": 0.006085008989869171,
+          "linear_ic_hac_se": 0.07067741838317279,
+          "linear_ic_t_stat": 0.08609551861217837,
+          "linear_ic_p_val": 0.9313904860278899,
+          "rank_ic": -0.042299452976805284,
+          "rank_ic_p_val": 0.24727075979544197,
+          "diebold_mariano_vs_zero": {
+            "mean_loss_differential": 5.9018430067020356e-05,
+            "hac_standard_error": 4.665162913790822e-05,
+            "dm_statistic": 1.2650882971858128,
+            "p_value": 0.2058396775404734,
+            "model_significantly_better_at_5pct": false,
+            "model_significantly_worse_at_5pct": false
+          },
+          "pred_mean": 0.0022364143224955697,
+          "pred_std": 0.008318130373523693,
+          "pred_min": -0.029096386357462072,
+          "pred_max": 0.036484319292568235
+        }
+      }
+    }
+  }
+}

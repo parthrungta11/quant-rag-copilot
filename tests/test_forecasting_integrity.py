@@ -26,6 +26,7 @@ from src.features.feature_transforms import (
 from src.models.baseline_forecasting import (
     ForecastConfig,
     _calculate_single_model_metrics,
+    compute_evaluation_metrics,
     fit_predict_hgb_hybrid,
     fit_predict_ridge_tech,
     inspect_hgb_split_features,
@@ -201,6 +202,38 @@ class TestHGBTreeSplitBehavior(unittest.TestCase):
             config=ForecastConfig(min_train_size=30),
         )
         self.assertFalse(np.isnan(pred))
+
+
+class TestEvaluationMetadataIntegrity(unittest.TestCase):
+    """Test compute_evaluation_metrics metadata and dynamic limitation notices."""
+
+    def test_limitation_notice_uses_dynamic_covered_session_count(self) -> None:
+        """Limitation notice must report exact evaluated sentiment-covered count, not a hardcoded value."""
+        dates = pd.date_range("2026-01-05", periods=9, freq="B")
+        # 3 uncovered realized, 5 covered realized, 1 covered unrealized (NaN actual_return)
+        coverage = np.array([0, 0, 0, 1, 1, 1, 1, 1, 1], dtype=int)
+        actuals = np.array([0.01, -0.005, 0.008, 0.012, -0.01, 0.006, 0.004, -0.003, np.nan])
+        expected_covered_count = int(((coverage == 1) & ~np.isnan(actuals)).sum())
+
+        preds_df = pd.DataFrame(
+            {
+                "actual_return": actuals,
+                "sentiment_coverage": coverage,
+                "naive_zero_pred": np.zeros(len(dates)),
+                "naive_lag_pred": np.array([0.002, 0.001, -0.002, 0.003, -0.004, 0.002, 0.001, -0.001, 0.002]),
+                "ridge_tech_pred": np.array([0.001, -0.001, 0.002, 0.004, -0.003, 0.001, 0.002, -0.002, 0.001]),
+                "hgb_tech_pred": np.array([0.002, -0.002, 0.001, 0.003, -0.002, 0.002, 0.001, -0.001, 0.001]),
+                "ridge_hybrid_pred": np.array([0.001, -0.001, 0.002, 0.005, -0.004, 0.003, 0.002, -0.002, 0.001]),
+                "hgb_hybrid_pred": np.array([0.002, -0.002, 0.001, 0.004, -0.003, 0.002, 0.002, -0.001, 0.001]),
+            },
+            index=dates,
+        )
+
+        metrics = compute_evaluation_metrics(preds_df)
+        meta = metrics["metadata"]
+        self.assertEqual(meta["sentiment_covered_evaluated_count"], expected_covered_count)
+        self.assertIn(f"{expected_covered_count} evaluated sessions", meta["statistical_limitation_notice"])
+        self.assertNotIn("33 evaluated sessions", meta["statistical_limitation_notice"])
 
 
 if __name__ == "__main__":

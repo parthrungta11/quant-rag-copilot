@@ -1,0 +1,112 @@
+{
+  "gate": "P2.5",
+  "title": "Frozen Protocol for Final Holdout Evaluation",
+  "timestamp": "2026-10-26T23:15:00Z",
+  "data_partition": {
+    "name": "Tier 3 Holdout",
+    "start_date": "2025-08-11",
+    "end_date": "2026-10-19",
+    "total_sessions": 300,
+    "eval_sessions_realized": 299,
+    "unrealized_forward_session": "2026-10-19",
+    "embargo_window": {
+      "start_date": "2025-08-04",
+      "end_date": "2025-08-08",
+      "sessions": 5
+    }
+  },
+  "champion_strategy": {
+    "key": "har_rv_vol_targeted_15pct_band_5pct",
+    "name": "HAR-RV Volatility-Targeted 15% with 5% No-Trade Band",
+    "model": "HAR-RV (Heterogeneous Autoregressive Realized Volatility)",
+    "training_window": "Indices 21 to 1148 (strictly Tier 1 & Tier 2, through 2025-08-01)",
+    "refitting_on_tier3": false,
+    "frozen_coefficients": {
+      "aapl": {
+        "beta_0_const": 0.0022827179,
+        "beta_d_daily": 0.3704680749,
+        "beta_w_weekly": 0.2354114707,
+        "beta_m_monthly": 0.2152705492
+      },
+      "spy": {
+        "beta_0_const": 0.0010251266,
+        "beta_d_daily": 0.3536575503,
+        "beta_w_weekly": 0.3551053224,
+        "beta_m_monthly": 0.1494388031
+      }
+    },
+    "risk_target": {
+      "annualized_vol_target": 0.15,
+      "daily_vol_target": 0.00944911182523068,
+      "annualization_factor": 252.0
+    },
+    "allocation_rule": {
+      "erc_relative_weights": "w_i_erc = (1 / sigma_i) / sum(1 / sigma_j)",
+      "correlation_input": "63-day rolling correlation of returns up to session t Close",
+      "portfolio_variance": "sigma_p_sq = w_a^2 * sigma_a^2 + w_s^2 * sigma_s^2 + 2 * w_a * w_s * rho * sigma_a * sigma_s",
+      "leverage_ceiling": "L_t = min(1.0, daily_vol_target / sqrt(sigma_p_sq))",
+      "target_weights": {
+        "aapl": "L_t * w_a_erc",
+        "spy": "L_t * w_s_erc",
+        "cash": "1.0 - L_t"
+      },
+      "constraints": "long_only (w_i >= 0), no leverage (L_t <= 1.0), cash >= 0.0"
+    },
+    "turnover_dampening": {
+      "band_type": "absolute_no_trade_band",
+      "threshold_delta": 0.05,
+      "pre_trade_drift": "w_i_drift_t = (w_i_prev * (1 + R_i_prev)) / (1 + R_p_gross_prev)",
+      "trigger_condition": "max(|w_aapl_target - w_aapl_drift|, |w_spy_target - w_spy_drift|) > 0.05",
+      "execution_action": {
+        "trigger": "full_reset_to_target (w_i = w_i_target for all assets)",
+        "no_trigger": "hold_drift (w_i = w_i_drift, turnover = 0.0)"
+      }
+    }
+  },
+  "control_strategies": [
+    {
+      "key": "har_rv_vol_targeted_15pct_daily_control",
+      "name": "HAR-RV Volatility-Targeted 15% (Unconstrained Daily Control)",
+      "description": "Identical HAR-RV 15% VT strategy but with delta = 0.0 (rebalanced every session)"
+    },
+    {
+      "key": "buy_and_hold_spy",
+      "name": "SPY Buy-and-Hold",
+      "description": "100% SPY market benchmark"
+    },
+    {
+      "key": "buy_and_hold_aapl",
+      "name": "AAPL Buy-and-Hold",
+      "description": "100% AAPL single-stock benchmark"
+    },
+    {
+      "key": "equal_weight_50_50",
+      "name": "50/50 Equal-Weight Benchmark",
+      "description": "50% AAPL / 50% SPY fixed allocation rebalanced daily"
+    }
+  ],
+  "execution_conventions": {
+    "decision_timestamp": "Session t Close (16:00:00 ET)",
+    "return_interval": "Session t Close to Session t+1 Close",
+    "transaction_fee_bps": 5.0,
+    "fee_rate": 0.0005,
+    "turnover_definition": "two_way_turnover = sum(|w_i_actual - w_i_drift|)",
+    "cost_formula": "cost_t = fee_rate * two_way_turnover_t",
+    "risk_free_rate": 0.0,
+    "sample_ddof": 1
+  },
+  "predeclared_evaluation_criteria": {
+    "comparison_1": {
+      "target": "Champion vs Daily Control",
+      "hypothesis": "Band 5% reduces turnover by >= 30% and reduces cost drag while preserving Max Drawdown within 2% of Daily Control."
+    },
+    "comparison_2": {
+      "target": "Champion vs SPY Buy-and-Hold",
+      "hypothesis": "Champion delivers lower Max Drawdown and competitive risk-adjusted Sharpe/Sortino."
+    },
+    "comparison_3": {
+      "target": "Champion vs 50/50 Equal-Weight",
+      "hypothesis": "Champion achieves lower Max Drawdown and superior Sharpe/Sortino via dynamic volatility targeting."
+    }
+  }
+}

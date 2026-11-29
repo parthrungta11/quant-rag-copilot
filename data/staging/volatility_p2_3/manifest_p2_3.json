@@ -1,0 +1,47 @@
+{
+  "execution_timestamp_utc": "2026-10-26T17:12:40.465246+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P2.3: Volatility-Conditioned Sizing & Risk Parity Simulation",
+  "scope": "Tier 2 Development Window Only",
+  "tier3_status": "SEALED",
+  "software_environment": {
+    "python_version": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.2.6",
+    "pandas_version": "3.0.6"
+  },
+  "input_hashes": {
+    "p2_2_predictions": "e87680e4376a55268be898b28fffaac0fae64e4e109cd77db686440952c0521c",
+    "p2_2_metrics": "a6c45767ec7f08fea14f979651f7afa540e856a7366a3c3d31a004960f4eb9d4",
+    "p2_2_manifest": "b2815cf9cbb1b70878632fe906b80247ac88b7e214e4e40130ff11de9fe4544f",
+    "p2_2_audit_report": "c8a69374aaf8ce34f80e02b3b9450081527f4b9796cf194a66c675ccbcda12ac",
+    "p2_2v_verification_report": "9c90c535105d983a0c0d54a90cedc65486b77d9d8f739629e22afd52c2fb9f83",
+    "p2_2_fit_script": "37da806182fec5fa50a4055a4423b987367a2cb390d19d42488817d72bc71496",
+    "p2_1_series": "b735d6c0d983126f4cc7abf4f181743d9244933fc35b9a17982156807126711d",
+    "p2_1_metrics": "7cd56fefe357cd23771b42909c8f30dedbca41e5ad23c2d845e89860ea30bb2a",
+    "p2_1_predictions": "7361ab29e2a0d2dcb92362e4b58d133f565ff899a565109853f97ad7ddd61930",
+    "p2_1_manifest": "5525f1f3d2a0329f79917ec7633d4803685927991d2d2a5292384027971cc887",
+    "p2_1v_verification_report": "55b5fae06f2654dff95ae3d39d0a6d2d81e1e3d0e835a59b141a8ae4c00d2def",
+    "protected_report": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d",
+    "canonical_raw": "cf3ffaddc05fc46ab57279b4787825c0893fa8a3201e99d6f8e8e7b409e3b5e9",
+    "canonical_features": "9fdd9e31a96753ee8b2a5de7bdef29d080059eb057e4e280e6897c1e9377bc8f",
+    "staging_aapl": "cf7853239c2e4c5bf5580276b866ba847bf845fe228a2635d6a353eebb8a3c0a",
+    "staging_spy": "25f63ad3314ee9521ab48c2a1049d2f3f410d82914e69709f9104ebb0b16c040",
+    "partition_masks": "cef5c96d637f148fc0b8e4c08911fd7894aaed7ae7e1af1700830e3346f04dbc"
+  },
+  "strategy_catalog": {
+    "equal_weight_50_50": "Equal-Weighted Benchmark (50/50)",
+    "benchmark_60_40": "Benchmark 60/40 Equity (60% SPY / 40% AAPL)",
+    "buy_and_hold_spy": "SPY Buy-and-Hold",
+    "buy_and_hold_aapl": "AAPL Buy-and-Hold",
+    "har_rv_inverse_vol": "HAR-RV Inverse-Volatility (Fully Invested)",
+    "rolling20_inverse_vol": "Rolling-20 Inverse-Volatility (P2.1 Benchmark)",
+    "har_rv_vol_targeted_15pct": "HAR-RV Volatility-Targeted 15% (with Cash)",
+    "rolling20_vol_targeted_15pct": "Rolling-20 Volatility-Targeted 15% (P2.1 Benchmark)"
+  },
+  "output_artifacts": {
+    "returns": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\portfolio_returns_p2_3.parquet",
+    "metrics": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\portfolio_metrics_p2_3.json",
+    "script": "d:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\run_portfolio_simulation_p2_3.py"
+  }
+}

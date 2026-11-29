@@ -1,0 +1,82 @@
+{
+  "evaluation_timestamp_utc": "2026-10-26T14:25:29.858478+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Gate P2.1: Simple Volatility Benchmark Evaluations",
+  "scope": "Tier 2 Development Window (750 decisions)",
+  "decision_cutoff": "Session t Close (16:00:00 ET)",
+  "target_realization": "Session t+1 Close (16:00:00 ET)",
+  "benchmarks_evaluated": [
+    "persistence_no_change",
+    "rolling_20_historical_mean"
+  ],
+  "results_by_estimator": {
+    "aapl_garman_klass": {
+      "asset": "AAPL",
+      "estimator": "garman_klass",
+      "n_decisions": 750,
+      "persistence_benchmark": {
+        "volatility_mae": 0.00440004336286084,
+        "volatility_rmse": 0.006217756547912013,
+        "variance_qlike": 0.4775171733791628
+      },
+      "rolling_20_benchmark": {
+        "volatility_mae": 0.003994992959578139,
+        "volatility_rmse": 0.0062212633257089376,
+        "variance_qlike": 0.3519464810513689
+      },
+      "best_benchmark_rmse": "persistence",
+      "best_benchmark_qlike": "rolling_20"
+    },
+    "aapl_yang_zhang_20d": {
+      "asset": "AAPL",
+      "estimator": "yang_zhang_20d",
+      "n_decisions": 750,
+      "persistence_benchmark": {
+        "volatility_mae": 0.00047049109770218805,
+        "volatility_rmse": 0.0011722935486929047,
+        "variance_qlike": 0.007771167217704825
+      },
+      "rolling_20_benchmark": {
+        "volatility_mae": 0.002716644801516535,
+        "volatility_rmse": 0.004472081595262657,
+        "variance_qlike": 0.07920224741173801
+      },
+      "best_benchmark_rmse": "persistence",
+      "best_benchmark_qlike": "persistence"
+    },
+    "spy_garman_klass": {
+      "asset": "SPY",
+      "estimator": "garman_klass",
+      "n_decisions": 750,
+      "persistence_benchmark": {
+        "volatility_mae": 0.0025890504139958513,
+        "volatility_rmse": 0.0038284971068149026,
+        "variance_qlike": 0.6117281266934116
+      },
+      "rolling_20_benchmark": {
+        "volatility_mae": 0.002556189502797589,
+        "volatility_rmse": 0.003928729212218238,
+        "variance_qlike": 0.4123635392064669
+      },
+      "best_benchmark_rmse": "persistence",
+      "best_benchmark_qlike": "rolling_20"
+    },
+    "spy_yang_zhang_20d": {
+      "asset": "SPY",
+      "estimator": "yang_zhang_20d",
+      "n_decisions": 750,
+      "persistence_benchmark": {
+        "volatility_mae": 0.0002656430637537946,
+        "volatility_rmse": 0.0005307232925858122,
+        "variance_qlike": 0.004304142666203845
+      },
+      "rolling_20_benchmark": {
+        "volatility_mae": 0.0015691273896589642,
+        "volatility_rmse": 0.00251606830866029,
+        "variance_qlike": 0.07478689864728083
+      },
+      "best_benchmark_rmse": "persistence",
+      "best_benchmark_qlike": "persistence"
+    }
+  }
+}

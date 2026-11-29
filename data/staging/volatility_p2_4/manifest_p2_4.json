@@ -1,0 +1,77 @@
+{
+  "gate": "P2.4",
+  "title": "Turnover Dampening & Execution Feasibility",
+  "timestamp": "2026-10-26T23:01:34.363759",
+  "input_artifacts": {
+    "p2_3v_report": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\verification_report_p2_3v.md",
+      "sha256": "dca12cc08693d0da1b7526a250a5a634a8406bd2ed2cc7481f1388ddce7ff80b"
+    },
+    "p2_3_returns": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\portfolio_returns_p2_3.parquet",
+      "sha256": "ed4d802f701be7b34922308ddf511c8accafa2af7c29868d2703c55f3128f72f"
+    },
+    "p2_3_metrics": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\portfolio_metrics_p2_3.json",
+      "sha256": "f0422c332d8f4fa307b78b7bf90ec936a564df212261e0b5e18976793360b504"
+    },
+    "p2_3_manifest": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\manifest_p2_3.json",
+      "sha256": "bf8bc91b6dae694725c0dfd4c83afaa496e04a9a1dbff5b227f6f49a7f07f488"
+    },
+    "p2_3_audit_report": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\audit_report_p2_3.md",
+      "sha256": "fb07c3cae24f9532d85b1b66dae0d9425e255673f147f5ede901b9e4bbbcdae2"
+    },
+    "p2_3_script": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_3\\run_portfolio_simulation_p2_3.py",
+      "sha256": "4b097d45746790cb3b1f7c84c17643c9e1e83ad759e8429965c0711c6c1b5c45"
+    },
+    "p2_2_predictions": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_2\\har_rv_predictions_p2_2.parquet",
+      "sha256": "e87680e4376a55268be898b28fffaac0fae64e4e109cd77db686440952c0521c"
+    },
+    "p2_2_metrics": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_2\\har_rv_metrics_p2_2.json",
+      "sha256": "a6c45767ec7f08fea14f979651f7afa540e856a7366a3c3d31a004960f4eb9d4"
+    },
+    "p2_2_manifest": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_2\\manifest_p2_2.json",
+      "sha256": "b2815cf9cbb1b70878632fe906b80247ac88b7e214e4e40130ff11de9fe4544f"
+    },
+    "p2_1_series": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_1\\volatility_series_p2_1.parquet",
+      "sha256": "b735d6c0d983126f4cc7abf4f181743d9244933fc35b9a17982156807126711d"
+    },
+    "canonical_raw": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\raw\\market_raw.parquet",
+      "sha256": "cf3ffaddc05fc46ab57279b4787825c0893fa8a3201e99d6f8e8e7b409e3b5e9"
+    },
+    "canonical_features": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\processed\\market_features.parquet",
+      "sha256": "9fdd9e31a96753ee8b2a5de7bdef29d080059eb057e4e280e6897c1e9377bc8f"
+    },
+    "protected_baseline": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\reports\\baseline_validation_metrics.json",
+      "sha256": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d"
+    }
+  },
+  "output_artifacts": {
+    "run_script": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\run_turnover_experiments_p2_4.py",
+      "sha256": "f0b6bec90322337a83a1e488375a9e1f843d937cc2ecdc1d3983469a327474dd"
+    },
+    "returns_parquet": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\portfolio_returns_p2_4.parquet",
+      "sha256": "b25953ef5eb948cf3efec5d1dfe2881393a0f0cb11de95091de9c68e25630c40"
+    },
+    "metrics_json": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\portfolio_metrics_p2_4.json",
+      "sha256": "47cff56fa9f13c5ec3f1f330326d4d2a7f083e2b286f9b35827087b88497601b"
+    },
+    "audit_report": {
+      "path": "D:\\Stock Price Prediction ML\\quant-rag-copilot\\data\\staging\\volatility_p2_4\\audit_report_p2_4.md",
+      "sha256": "f93734a9dfaec2b8803a97fb8e9da6be6c6ce45e029a97c809b7f83eb91b1e27"
+    }
+  }
+}

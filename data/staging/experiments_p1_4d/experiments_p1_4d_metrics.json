@@ -1,0 +1,1016 @@
+{
+  "execution_timestamp_utc": "2026-10-25T17:31:09.491437+00:00",
+  "repository_root": "d:\\Stock Price Prediction ML\\quant-rag-copilot",
+  "protocol": "Phase 1 Gate P1.4D \u2014 Directional Classification Experiment (E4 Only)",
+  "scope": "Tier 2 Development Only (750 sessions: 2022-08-05 to 2025-08-01)",
+  "tier3_status": "SEALED AND UNTOUCHED",
+  "input_hashes": {
+    "aapl_raw": "cf7853239c2e4c5bf5580276b866ba847bf845fe228a2635d6a353eebb8a3c0a",
+    "spy_raw": "25f63ad3314ee9521ab48c2a1049d2f3f410d82914e69709f9104ebb0b16c040",
+    "qqq_raw": "4d67560c893381a3d70c43044e1fa77605d93e2804141a4a660801eb14d15f38",
+    "vix_raw": "ad4ad76c92c234b1a1d71ea4b46cfd25ffaea5b0ad4aab494dc9cc1ecea9c781",
+    "features": "998b0d9368bdd805e1c2cc134cc6346074580c519fc01b5fc5f9b04da319d88e",
+    "masks": "cef5c96d637f148fc0b8e4c08911fd7894aaed7ae7e1af1700830e3346f04dbc",
+    "p14_pred_1d": "d5c394c07ed85ffa70c417e3dfc7225fcecae60ac9e48d6bf8b068366ac44a3a",
+    "p14_pred_3d": "ba2a41fccbc876af89f2ef327971e8f744feca0c4bd6e97c50e20bc85c3bdf8e",
+    "p14_pred_5d": "9050a336554324c91b6c0afa0eb6d74f0a7c4f2992a92e9b6e9875eb2effea16",
+    "protected_report": "22239122762a8dee521edec62005d71183850f017989bbe081c348e319f2156d"
+  },
+  "features_used": [
+    "aapl_return_5d",
+    "aapl_spread_sma20",
+    "aapl_norm_hl_range",
+    "rel_strength_aapl_qqq_21d",
+    "vix_spread_sma20",
+    "spy_spread_sma200"
+  ],
+  "models_evaluated": {
+    "naive_base_rate": "Fold-local empirical positive prevalence from [199, t-h]",
+    "constant_half": "Unconditional 0.50 probability",
+    "logistic_regression": "LogisticRegression(penalty='l2', C=1.0, solver='lbfgs', random_state=42) on StandardScaler(X_train)",
+    "hist_gradient_boosting": "HistGradientBoostingClassifier(max_depth=3, min_samples_leaf=15, learning_rate=0.03, max_iter=50, l2_regularization=1.0, random_state=42)"
+  },
+  "results_by_horizon": {
+    "h1": {
+      "horizon_days": 1,
+      "n_decisions": 750,
+      "positive_class_count": 402,
+      "negative_class_count": 348,
+      "positive_class_prevalence": 0.536,
+      "models": {
+        "naive_base_rate": {
+          "brier_score": 0.24933841136941176,
+          "log_loss": 0.6918235902939379,
+          "roc_auc": 0.49009621433064565,
+          "prob_mean": 0.516314919489292,
+          "prob_std": 0.011715924530134106,
+          "prob_min": 0.4850498338870432,
+          "prob_max": 0.5361596009975063,
+          "confusion_matrix": {
+            "tn": 22,
+            "fp": 326,
+            "fn": 32,
+            "tp": 370
+          },
+          "directional_accuracy_fixed_05": 0.5226666666666666,
+          "balanced_accuracy": 0.49180820037742323,
+          "precision": 0.5316091954022989,
+          "recall": 0.9203980099502488,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": -0.0006615886305882578,
+            "hac_standard_error": 0.0007361644733092044,
+            "dm_statistic": -0.8986967648877248,
+            "p_value": 0.3688142006696249,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.24933841136941176,
+            "reliability": 0.000387502394713058,
+            "resolution": 0.0,
+            "uncertainty": 0.248704,
+            "decomposition_identity_check": 0.24909150239471306,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 750,
+                "mean_pred_prob": 0.516314919489292,
+                "observed_event_rate": 0.536
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "constant_half": {
+          "brier_score": 0.25,
+          "log_loss": 0.6931471805599454,
+          "roc_auc": 0.5,
+          "prob_mean": 0.5,
+          "prob_std": 0.0,
+          "prob_min": 0.5,
+          "prob_max": 0.5,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 348,
+            "fn": 0,
+            "tp": 402
+          },
+          "directional_accuracy_fixed_05": 0.536,
+          "balanced_accuracy": 0.5,
+          "precision": 0.536,
+          "recall": 1.0,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0006615886305882578,
+            "hac_standard_error": 0.0007361644733092044,
+            "dm_statistic": 0.8986967648877248,
+            "p_value": 0.3688142006696249,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25,
+            "reliability": 0.0012960000000000022,
+            "resolution": 0.0,
+            "uncertainty": 0.248704,
+            "decomposition_identity_check": 0.25,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 750,
+                "mean_pred_prob": 0.5,
+                "observed_event_rate": 0.536
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "logistic_regression": {
+          "brier_score": 0.25277548701579866,
+          "log_loss": 0.6987900292554499,
+          "roc_auc": 0.4530937267684566,
+          "prob_mean": 0.5247661947758216,
+          "prob_std": 0.0342277330277328,
+          "prob_min": 0.3350467188596581,
+          "prob_max": 0.6304920236124398,
+          "confusion_matrix": {
+            "tn": 66,
+            "fp": 282,
+            "fn": 88,
+            "tp": 314
+          },
+          "directional_accuracy_fixed_05": 0.5066666666666667,
+          "balanced_accuracy": 0.48537484988848856,
+          "precision": 0.5268456375838926,
+          "recall": 0.7810945273631841,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0034370756463869244,
+            "hac_standard_error": 0.001341542995171541,
+            "dm_statistic": 2.5620316745401297,
+            "p_value": 0.010406182749056914,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true,
+            "p_value_holm_bonferroni": 0.02868592849474383
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.0027754870157986667,
+            "hac_standard_error": 0.0015658260913877695,
+            "dm_statistic": 1.7725384901070282,
+            "p_value": 0.07630521192161233,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25277548701579866,
+            "reliability": 0.0011548670362749231,
+            "resolution": 0.0005469872495446264,
+            "uncertainty": 0.248704,
+            "decomposition_identity_check": 0.2493118797867303,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 3,
+                "mean_pred_prob": 0.3741125974341483,
+                "observed_event_rate": 0.3333333333333333
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 732,
+                "mean_pred_prob": 0.5235987255420917,
+                "observed_event_rate": 0.5396174863387978
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 15,
+                "mean_pred_prob": 0.6118694128501694,
+                "observed_event_rate": 0.4
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "hist_gradient_boosting": {
+          "brier_score": 0.25284785878756605,
+          "log_loss": 0.6991532777396433,
+          "roc_auc": 0.5085134671470235,
+          "prob_mean": 0.5127589988463905,
+          "prob_std": 0.06804122345012832,
+          "prob_min": 0.30603092647700597,
+          "prob_max": 0.7046510760860124,
+          "confusion_matrix": {
+            "tn": 135,
+            "fp": 213,
+            "fn": 153,
+            "tp": 249
+          },
+          "directional_accuracy_fixed_05": 0.512,
+          "balanced_accuracy": 0.5036670097786927,
+          "precision": 0.538961038961039,
+          "recall": 0.6194029850746269,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0035094474181542987,
+            "hac_standard_error": 0.002380961190349124,
+            "dm_statistic": 1.4739624620423581,
+            "p_value": 0.1404916983955642,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false,
+            "p_value_holm_bonferroni": 0.1404916983955642
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.00284785878756604,
+            "hac_standard_error": 0.0024724697162620086,
+            "dm_statistic": 1.1518275709647767,
+            "p_value": 0.24939193585309338,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25284785878756605,
+            "reliability": 0.0010334159783767644,
+            "resolution": 0.0009052127928094315,
+            "uncertainty": 0.248704,
+            "decomposition_identity_check": 0.24883220318556734,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 45,
+                "mean_pred_prob": 0.36510598148164725,
+                "observed_event_rate": 0.4666666666666667
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 637,
+                "mean_pred_prob": 0.5105410820911134,
+                "observed_event_rate": 0.5321821036106751
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 68,
+                "mean_pred_prob": 0.6312472158246996,
+                "observed_event_rate": 0.6176470588235294
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "h3": {
+      "horizon_days": 3,
+      "n_decisions": 750,
+      "positive_class_count": 415,
+      "negative_class_count": 335,
+      "positive_class_prevalence": 0.5533333333333333,
+      "models": {
+        "naive_base_rate": {
+          "brier_score": 0.2486141692392185,
+          "log_loss": 0.690378238594427,
+          "roc_auc": 0.4676317209135048,
+          "prob_mean": 0.5328331551253697,
+          "prob_std": 0.017098668067032932,
+          "prob_min": 0.48355263157894735,
+          "prob_max": 0.5605493133583022,
+          "confusion_matrix": {
+            "tn": 13,
+            "fp": 322,
+            "fn": 23,
+            "tp": 392
+          },
+          "directional_accuracy_fixed_05": 0.54,
+          "balanced_accuracy": 0.49169214170113285,
+          "precision": 0.5490196078431373,
+          "recall": 0.944578313253012,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": -0.0013858307607814788,
+            "hac_standard_error": 0.0018631515603076839,
+            "dm_statistic": -0.743809999307099,
+            "p_value": 0.45699142990886155,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.2486141692392185,
+            "reliability": 0.00042025730655826906,
+            "resolution": 0.0,
+            "uncertainty": 0.24715555555555555,
+            "decomposition_identity_check": 0.2475758128621138,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 750,
+                "mean_pred_prob": 0.5328331551253697,
+                "observed_event_rate": 0.5533333333333333
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "constant_half": {
+          "brier_score": 0.25,
+          "log_loss": 0.6931471805599454,
+          "roc_auc": 0.5,
+          "prob_mean": 0.5,
+          "prob_std": 0.0,
+          "prob_min": 0.5,
+          "prob_max": 0.5,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 335,
+            "fn": 0,
+            "tp": 415
+          },
+          "directional_accuracy_fixed_05": 0.5533333333333333,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5533333333333333,
+          "recall": 1.0,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0013858307607814788,
+            "hac_standard_error": 0.0018631515603076839,
+            "dm_statistic": 0.743809999307099,
+            "p_value": 0.45699142990886155,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25,
+            "reliability": 0.0028444444444444454,
+            "resolution": 0.0,
+            "uncertainty": 0.24715555555555555,
+            "decomposition_identity_check": 0.25,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 750,
+                "mean_pred_prob": 0.5,
+                "observed_event_rate": 0.5533333333333333
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "logistic_regression": {
+          "brier_score": 0.25496127397897117,
+          "log_loss": 0.7036355751811831,
+          "roc_auc": 0.45394713181082536,
+          "prob_mean": 0.5325757259993777,
+          "prob_std": 0.04948556272945943,
+          "prob_min": 0.30648650629648694,
+          "prob_max": 0.802245291051442,
+          "confusion_matrix": {
+            "tn": 74,
+            "fp": 261,
+            "fn": 105,
+            "tp": 310
+          },
+          "directional_accuracy_fixed_05": 0.512,
+          "balanced_accuracy": 0.4839417370976443,
+          "precision": 0.542907180385289,
+          "recall": 0.7469879518072289,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.006347104739752652,
+            "hac_standard_error": 0.0020692055736128956,
+            "dm_statistic": 3.0674113875840834,
+            "p_value": 0.0021592146870645923,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true,
+            "p_value_holm_bonferroni": 0.010796073435322961
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.004961273978971173,
+            "hac_standard_error": 0.0028233858079806276,
+            "dm_statistic": 1.757207238538763,
+            "p_value": 0.07888249191331931,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25496127397897117,
+            "reliability": 0.008260153819536015,
+            "resolution": 0.003728497984022064,
+            "uncertainty": 0.24715555555555555,
+            "decomposition_identity_check": 0.2516872113910695,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 7,
+                "mean_pred_prob": 0.37655654126928045,
+                "observed_event_rate": 0.7142857142857143
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 706,
+                "mean_pred_prob": 0.528715983491734,
+                "observed_event_rate": 0.5651558073654391
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 36,
+                "mean_pred_prob": 0.6311158076231308,
+                "observed_event_rate": 0.3055555555555556
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 1,
+                "mean_pred_prob": 0.802245291051442,
+                "observed_event_rate": 0.0
+              }
+            ]
+          }
+        },
+        "hist_gradient_boosting": {
+          "brier_score": 0.2592563527248629,
+          "log_loss": 0.7127949223492975,
+          "roc_auc": 0.4782377270275131,
+          "prob_mean": 0.5262815390814697,
+          "prob_std": 0.08257643425901438,
+          "prob_min": 0.26943626181953223,
+          "prob_max": 0.7298157116217099,
+          "confusion_matrix": {
+            "tn": 125,
+            "fp": 210,
+            "fn": 139,
+            "tp": 276
+          },
+          "directional_accuracy_fixed_05": 0.5346666666666666,
+          "balanced_accuracy": 0.5190972846610322,
+          "precision": 0.5679012345679012,
+          "recall": 0.6650602409638554,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.010642183485644389,
+            "hac_standard_error": 0.0037551372949215125,
+            "dm_statistic": 2.8340331257759845,
+            "p_value": 0.004596456707832708,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true,
+            "p_value_holm_bonferroni": 0.01838582683133083
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.009256352724862908,
+            "hac_standard_error": 0.004231422263080442,
+            "dm_statistic": 2.187527537874312,
+            "p_value": 0.028704035170403097,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.2592563527248629,
+            "reliability": 0.014374793905467417,
+            "resolution": 0.0025656084656084654,
+            "uncertainty": 0.24715555555555555,
+            "decomposition_identity_check": 0.2589647409954145,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 63,
+                "mean_pred_prob": 0.3552039089341417,
+                "observed_event_rate": 0.6666666666666666
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 567,
+                "mean_pred_prob": 0.5219509978649405,
+                "observed_event_rate": 0.5608465608465608
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 120,
+                "mean_pred_prob": 0.6365591021569174,
+                "observed_event_rate": 0.4583333333333333
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    "h5": {
+      "horizon_days": 5,
+      "n_decisions": 750,
+      "positive_class_count": 407,
+      "negative_class_count": 343,
+      "positive_class_prevalence": 0.5426666666666666,
+      "models": {
+        "naive_base_rate": {
+          "brier_score": 0.25039049708943445,
+          "log_loss": 0.6939448366474268,
+          "roc_auc": 0.4247999656162922,
+          "prob_mean": 0.5295354046907085,
+          "prob_std": 0.02316494803841595,
+          "prob_min": 0.4602649006622517,
+          "prob_max": 0.5585585585585585,
+          "confusion_matrix": {
+            "tn": 54,
+            "fp": 289,
+            "fn": 67,
+            "tp": 340
+          },
+          "directional_accuracy_fixed_05": 0.5253333333333333,
+          "balanced_accuracy": 0.49640761885659845,
+          "precision": 0.5405405405405406,
+          "recall": 0.8353808353808354,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.0003904970894344141,
+            "hac_standard_error": 0.002352177306387976,
+            "dm_statistic": 0.16601515896523328,
+            "p_value": 0.8681450205864971,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25039049708943445,
+            "reliability": 0.00017243004108124442,
+            "resolution": 0.0,
+            "uncertainty": 0.24817955555555557,
+            "decomposition_identity_check": 0.24835198559663682,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 750,
+                "mean_pred_prob": 0.5295354046907085,
+                "observed_event_rate": 0.5426666666666666
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "constant_half": {
+          "brier_score": 0.25,
+          "log_loss": 0.6931471805599454,
+          "roc_auc": 0.5,
+          "prob_mean": 0.5,
+          "prob_std": 0.0,
+          "prob_min": 0.5,
+          "prob_max": 0.5,
+          "confusion_matrix": {
+            "tn": 0,
+            "fp": 343,
+            "fn": 0,
+            "tp": 407
+          },
+          "directional_accuracy_fixed_05": 0.5426666666666666,
+          "balanced_accuracy": 0.5,
+          "precision": 0.5426666666666666,
+          "recall": 1.0,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": -0.0003904970894344141,
+            "hac_standard_error": 0.002352177306387976,
+            "dm_statistic": -0.16601515896523328,
+            "p_value": 0.8681450205864971,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.0,
+            "hac_standard_error": 3.651483716701107e-08,
+            "dm_statistic": 0.0,
+            "p_value": 1.0,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": false
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25,
+            "reliability": 0.0018204444444444414,
+            "resolution": 0.0,
+            "uncertainty": 0.24817955555555557,
+            "decomposition_identity_check": 0.25,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 750,
+                "mean_pred_prob": 0.5,
+                "observed_event_rate": 0.5426666666666666
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        },
+        "logistic_regression": {
+          "brier_score": 0.25957489428706126,
+          "log_loss": 0.7133130151506442,
+          "roc_auc": 0.45650819120206876,
+          "prob_mean": 0.5314448073631426,
+          "prob_std": 0.068772435927367,
+          "prob_min": 0.31311542743461607,
+          "prob_max": 0.8208948619873022,
+          "confusion_matrix": {
+            "tn": 80,
+            "fp": 263,
+            "fn": 124,
+            "tp": 283
+          },
+          "directional_accuracy_fixed_05": 0.484,
+          "balanced_accuracy": 0.46428392346759695,
+          "precision": 0.5183150183150184,
+          "recall": 0.6953316953316954,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.009184397197626874,
+            "hac_standard_error": 0.003544348170637459,
+            "dm_statistic": 2.591279624759618,
+            "p_value": 0.00956197616491461,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true,
+            "p_value_holm_bonferroni": 0.02868592849474383
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.009574894287061287,
+            "hac_standard_error": 0.004502813050067364,
+            "dm_statistic": 2.1264250104538633,
+            "p_value": 0.0334678871071461,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.25957489428706126,
+            "reliability": 0.012776001856008147,
+            "resolution": 0.0045207925561029,
+            "uncertainty": 0.24817955555555557,
+            "decomposition_identity_check": 0.2564347648554608,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 40,
+                "mean_pred_prob": 0.3630169845374168,
+                "observed_event_rate": 0.55
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 609,
+                "mean_pred_prob": 0.5256151636949787,
+                "observed_event_rate": 0.5697865353037767
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 100,
+                "mean_pred_prob": 0.6314239658863092,
+                "observed_event_rate": 0.38
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 1,
+                "mean_pred_prob": 0.8208948619873022,
+                "observed_event_rate": 0.0
+              }
+            ]
+          }
+        },
+        "hist_gradient_boosting": {
+          "brier_score": 0.26813030866110504,
+          "log_loss": 0.7324441212125348,
+          "roc_auc": 0.43586363994527255,
+          "prob_mean": 0.5295228188614401,
+          "prob_std": 0.10869090711341425,
+          "prob_min": 0.22221529525384848,
+          "prob_max": 0.7894354224653654,
+          "confusion_matrix": {
+            "tn": 94,
+            "fp": 249,
+            "fn": 122,
+            "tp": 285
+          },
+          "directional_accuracy_fixed_05": 0.5053333333333333,
+          "balanced_accuracy": 0.4871490891899055,
+          "precision": 0.5337078651685393,
+          "recall": 0.7002457002457002,
+          "diebold_mariano_vs_naive_base_rate": {
+            "mean_loss_differential": 0.01773981157167064,
+            "hac_standard_error": 0.005519662171441608,
+            "dm_statistic": 3.2139306755865116,
+            "p_value": 0.0013093128063759174,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true,
+            "p_value_holm_bonferroni": 0.007855876838255504
+          },
+          "diebold_mariano_vs_constant_half": {
+            "mean_loss_differential": 0.018130308661105057,
+            "hac_standard_error": 0.006359619687811106,
+            "dm_statistic": 2.850847936057205,
+            "p_value": 0.004360281649746334,
+            "candidate_better_significant_at_5pct": false,
+            "candidate_worse_significant_at_5pct": true
+          },
+          "murphy_brier_decomposition": {
+            "brier_score_total": 0.26813030866110504,
+            "reliability": 0.01870037404870561,
+            "resolution": 0.005764431420431421,
+            "uncertainty": 0.24817955555555557,
+            "decomposition_identity_check": 0.2611154981838298,
+            "bins": [
+              {
+                "bin_index": 1,
+                "bin_range": "[0.00, 0.20]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              },
+              {
+                "bin_index": 2,
+                "bin_range": "[0.20, 0.40]",
+                "count": 100,
+                "mean_pred_prob": 0.31773483018618803,
+                "observed_event_rate": 0.48
+              },
+              {
+                "bin_index": 3,
+                "bin_range": "[0.40, 0.60]",
+                "count": 468,
+                "mean_pred_prob": 0.5278932192487312,
+                "observed_event_rate": 0.6004273504273504
+              },
+              {
+                "bin_index": 4,
+                "bin_range": "[0.60, 0.80]",
+                "count": 182,
+                "mean_pred_prob": 0.6500802446101928,
+                "observed_event_rate": 0.42857142857142855
+              },
+              {
+                "bin_index": 5,
+                "bin_range": "[0.80, 1.00]",
+                "count": 0,
+                "mean_pred_prob": null,
+                "observed_event_rate": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

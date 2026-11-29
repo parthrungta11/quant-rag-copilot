@@ -1,0 +1,130 @@
+{
+  "evaluation_scope": "Tier 2 Development Window Only",
+  "n_sessions": 750,
+  "evaluation_start_date": "2022-08-05",
+  "evaluation_end_date": "2025-08-01",
+  "tier3_status": "SEALED",
+  "predeclared_persistence_rule": "Lag-1 Autocorrelation > 0.50 supports further volatility modeling",
+  "estimators": {
+    "aapl_garman_klass": {
+      "asset": "AAPL",
+      "estimator": "garman_klass",
+      "valid_observations": 750,
+      "missing_observations": 0,
+      "volatility_stats": {
+        "mean": 0.012379593115886517,
+        "std": 0.006801012515094064,
+        "median": 0.010699845279945087,
+        "p10": 0.00656520055232061,
+        "p25": 0.008257075724720803,
+        "p75": 0.014571487076963308,
+        "p90": 0.01931857439335132,
+        "min": 0.0029117068214702464,
+        "max": 0.07349823930514347
+      },
+      "variance_stats": {
+        "mean": 0.00019944642525039695,
+        "std": 0.0003562276269923533,
+        "median": 0.00011448671166540998
+      },
+      "autocorrelations": {
+        "lag_1": 0.577459945166795,
+        "lag_2": 0.48837331734587885,
+        "lag_5": 0.2741770704304609,
+        "lag_10": 0.1711598792655301
+      },
+      "persistence_criterion_met": true
+    },
+    "aapl_yang_zhang_20d": {
+      "asset": "AAPL",
+      "estimator": "yang_zhang_20d",
+      "valid_observations": 750,
+      "missing_observations": 0,
+      "volatility_stats": {
+        "mean": 0.016908355309839616,
+        "std": 0.006908972539681611,
+        "median": 0.015157654964732467,
+        "p10": 0.010864049049277864,
+        "p25": 0.012563162093757747,
+        "p75": 0.019299228657096903,
+        "p90": 0.024710068726558666,
+        "min": 0.008885322992942889,
+        "max": 0.04831517349086583
+      },
+      "variance_stats": {
+        "mean": 0.000333562735635784,
+        "std": 0.0003505003068122767,
+        "median": 0.00022975589973670734
+      },
+      "autocorrelations": {
+        "lag_1": 0.9854395401943458,
+        "lag_2": 0.965216127275967,
+        "lag_5": 0.8803602311830551,
+        "lag_10": 0.7172251999533699
+      },
+      "persistence_criterion_met": true
+    },
+    "spy_garman_klass": {
+      "asset": "SPY",
+      "estimator": "garman_klass",
+      "valid_observations": 750,
+      "missing_observations": 0,
+      "volatility_stats": {
+        "mean": 0.006992178479488141,
+        "std": 0.0044503105908753424,
+        "median": 0.005803471099819748,
+        "p10": 0.0032567303174652696,
+        "p25": 0.004275455573915775,
+        "p75": 0.008465938557225132,
+        "p90": 0.011643969057553364,
+        "min": 0.0011543734727695713,
+        "max": 0.05506178961625029
+      },
+      "variance_stats": {
+        "mean": 6.866941722513397e-05,
+        "std": 0.00015265926993358178,
+        "median": 3.368029247962967e-05
+      },
+      "autocorrelations": {
+        "lag_1": 0.6297328661838596,
+        "lag_2": 0.5713087777521572,
+        "lag_5": 0.406165842607787,
+        "lag_10": 0.2280557665774428
+      },
+      "persistence_criterion_met": true
+    },
+    "spy_yang_zhang_20d": {
+      "asset": "SPY",
+      "estimator": "yang_zhang_20d",
+      "valid_observations": 750,
+      "missing_observations": 0,
+      "volatility_stats": {
+        "mean": 0.009758623391960064,
+        "std": 0.004372642368803797,
+        "median": 0.008239749411567302,
+        "p10": 0.006151213667933057,
+        "p25": 0.006709517847652066,
+        "p75": 0.011568401063057312,
+        "p90": 0.015234676455419746,
+        "min": 0.004768734556926026,
+        "max": 0.028999805263724067
+      },
+      "variance_stats": {
+        "mean": 0.00011432523845652094,
+        "std": 0.00012875077309551289,
+        "median": 6.78934795583774e-05
+      },
+      "autocorrelations": {
+        "lag_1": 0.9918900309145702,
+        "lag_2": 0.9782153174830539,
+        "lag_5": 0.916046773176316,
+        "lag_10": 0.7850670138464527
+      },
+      "persistence_criterion_met": true
+    }
+  },
+  "cross_asset_correlations": {
+    "aapl_vs_spy_vol_garman_klass": 0.7417707094147492,
+    "aapl_vs_spy_vol_yang_zhang": 0.8964639971808066
+  }
+}
