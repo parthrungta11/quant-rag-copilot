@@ -231,3 +231,5 @@ data/qdrant_db/
 data/raw/sec_filings/
 *.bak
 opencode.jsonc
+frontend/node_modules/
+frontend/dist/
