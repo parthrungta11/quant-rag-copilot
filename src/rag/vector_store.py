@@ -272,15 +272,44 @@ class FilingVectorStore:
         self.collection_name = collection_name
         self.embedder: EmbedderProtocol = embedder or LocalBGEEmbedder()
 
+        self.is_in_memory_fallback = False
+
         if client is not None:
             self.client = client
             self._owns_client = False
+            self._ensure_collection()
         else:
             self.db_path.mkdir(parents=True, exist_ok=True)
-            self.client = QdrantClient(path=str(self.db_path))
-            self._owns_client = True
+            try:
+                self.client = QdrantClient(path=str(self.db_path))
+                self._owns_client = True
+                self._ensure_collection()
+            except (RuntimeError, BlockingIOError) as exc:
+                msg = str(exc).lower()
+                if "already accessed by another instance" not in msg and not isinstance(exc, BlockingIOError):
+                    raise
+                logger.warning(
+                    "Local Qdrant storage at %s is locked (%s); falling back to :memory: index.",
+                    self.db_path,
+                    exc,
+                )
+                self.client = QdrantClient(":memory:")
+                self._owns_client = True
+                self.is_in_memory_fallback = True
+                self._ensure_collection()
+                self._populate_in_memory_fallback()
 
-        self._ensure_collection()
+    def _populate_in_memory_fallback(self) -> None:
+        """Populate in-memory fallback collection from AAPL_filings.parquet if present."""
+        fallback_parquet = DEFAULT_SEC_FILINGS_DIR / "AAPL_filings.parquet"
+        if not fallback_parquet.exists():
+            logger.warning("Fallback filings parquet not found at %s.", fallback_parquet)
+            return
+        filings_df = pd.read_parquet(fallback_parquet)
+        chunks = chunk_filings_df(filings_df)
+        if chunks:
+            upserted = self.upsert_chunks(chunks)
+            logger.info("Populated :memory: Qdrant fallback with %d chunks from %s.", upserted, fallback_parquet)
 
     def _ensure_collection(self) -> None:
         if not self.client.collection_exists(self.collection_name):

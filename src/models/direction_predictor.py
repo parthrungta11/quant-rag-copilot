@@ -110,28 +110,47 @@ def _load_offline_market_df(ticker: str) -> pd.DataFrame:
 
 
 def _load_live_market_df(ticker: str) -> pd.DataFrame:
-    """Fetch recent 2y daily OHLCV via yfinance."""
+    """Fetch recent 3y daily OHLCV via yfinance for any valid stock ticker."""
     import yfinance as yf
 
     t_upper = ticker.strip().upper()
-    if t_upper not in LIVE_TICKERS:
-        raise ValueError(f"Unsupported ticker '{t_upper}'. Choose from {LIVE_TICKERS}.")
+    if not t_upper:
+        raise ValueError("Ticker symbol cannot be empty.")
 
-    data = yf.download(
-        t_upper,
-        period="2y",
-        interval="1d",
-        auto_adjust=True,
-        progress=False,
-    )
-    if data.empty:
-        raise RuntimeError(f"No live market data returned from yfinance for '{t_upper}'.")
+    try:
+        data = yf.download(
+            t_upper,
+            period="3y",
+            interval="1d",
+            auto_adjust=True,
+            progress=False,
+        )
+    except Exception as exc:
+        raise RuntimeError(
+            f"Live yfinance download failed for '{t_upper}': {exc}"
+        ) from exc
+
+    if data is None or data.empty:
+        raise RuntimeError(
+            f"No live market data returned from yfinance for '{t_upper}'. "
+            "Check the ticker symbol (e.g., AAPL, TSLA, RELIANCE.NS) or network connection."
+        )
 
     if isinstance(data.columns, pd.MultiIndex):
         data.columns = data.columns.get_level_values(0)
+    data = data.loc[:, ~data.columns.duplicated()].copy()
+
+    if "Close" not in data.columns:
+        raise RuntimeError(
+            f"Live yfinance response for '{t_upper}' is missing required 'Close' column."
+        )
 
     df = _normalize_datetime_index(data)
-    return df[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"])
+    required_cols = [c for c in ("Open", "High", "Low", "Close", "Volume") if c in df.columns]
+    df = df[required_cols].dropna(subset=["Close"])
+    if df.empty:
+        raise RuntimeError(f"Live yfinance data for '{t_upper}' contains no valid closing prices.")
+    return df
 
 
 def _load_filing_factors_for_ticker(

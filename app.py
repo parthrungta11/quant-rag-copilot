@@ -122,15 +122,36 @@ def _render_tab_direction_predictor() -> None:
             "Historical Back-Check (Tier 1-2)",
             "Live Market Prediction (Latest Data)",
         ],
+        index=1,
         horizontal=True,
         key="dir_mode_choice",
     )
     use_live_data = mode_choice == "Live Market Prediction (Latest Data)"
 
-    ticker_options = list(LIVE_TICKERS if use_live_data else OFFLINE_TICKERS)
-    col_t, col_h, col_d = st.columns([1, 1.5, 1.5])
+    col_t, col_h, col_d = st.columns([1.3, 1.4, 1.3])
     with col_t:
-        selected_ticker = st.selectbox("Ticker", options=ticker_options, index=0, key="dir_ticker")
+        if use_live_data:
+            quick_options = list(LIVE_TICKERS) + ["Custom Ticker..."]
+            quick_pick = st.selectbox("Ticker (Quick Pick)", options=quick_options, index=0, key="dir_ticker_quick")
+            custom_raw = st.text_input(
+                "Or Enter Any Ticker (e.g., TSLA, RELIANCE.NS, TCS.NS)",
+                value="",
+                placeholder="Type any symbol to override quick-pick",
+                key="dir_ticker_custom",
+            ).strip().upper()
+            if custom_raw:
+                selected_ticker = custom_raw
+            elif quick_pick == "Custom Ticker...":
+                selected_ticker = "TSLA"
+            else:
+                selected_ticker = quick_pick
+        else:
+            selected_ticker = st.selectbox(
+                "Ticker",
+                options=list(OFFLINE_TICKERS),
+                index=0,
+                key="dir_ticker_offline",
+            )
     with col_h:
         horizon_label = st.selectbox(
             "Forecast Horizon",
@@ -143,7 +164,7 @@ def _render_tab_direction_predictor() -> None:
         if use_live_data:
             st.text_input(
                 "As-Of Session",
-                value="Latest Available Close (yfinance 2y)",
+                value="Latest Market Close (yfinance 3y)",
                 disabled=True,
                 key="dir_live_date_display",
             )
@@ -159,12 +180,9 @@ def _render_tab_direction_predictor() -> None:
             cutoff_str = cutoff_date.isoformat()
 
     run_clicked = st.button("Run Prediction", type="primary", key="dir_run_btn")
+    current_params = (selected_ticker, horizon_days, cutoff_str, use_live_data)
 
-    should_execute = run_clicked or ("dir_last_params" not in st.session_state)
-    if should_execute or (
-        not use_live_data
-        and st.session_state.get("dir_last_params") != (selected_ticker, horizon_days, cutoff_str, use_live_data)
-    ):
+    if run_clicked or st.session_state.get("dir_last_params") != current_params:
         try:
             result = run_cached_direction_prediction(
                 ticker=selected_ticker,
@@ -173,9 +191,10 @@ def _render_tab_direction_predictor() -> None:
                 use_live_data=use_live_data,
             )
             st.session_state["dir_last_result"] = result
-            st.session_state["dir_last_params"] = (selected_ticker, horizon_days, cutoff_str, use_live_data)
+            st.session_state["dir_last_params"] = current_params
             st.session_state["dir_last_error"] = None
         except Exception as exc:
+            st.session_state["dir_last_params"] = current_params
             st.session_state["dir_last_error"] = str(exc)
 
     err = st.session_state.get("dir_last_error")
@@ -419,18 +438,19 @@ def _render_tab_factors() -> None:
     kpi3.metric("Supply Chain Risk", f"{float(latest['rag_supply_chain_risk']):.4f}")
     kpi4.metric("Margin / Liquidity Pressure", f"{float(latest['rag_margin_liquidity_pressure']):.4f}")
 
-    st.markdown("#### Anchored Semantic Risk Scores Over Time (Tier 1-2)")
+    st.markdown("#### Anchored Semantic Risk Scores Over Active Window (Tier 1-2)")
     anchor_cols = [
         "rag_supply_chain_risk",
         "rag_regulatory_risk",
         "rag_margin_liquidity_pressure",
         "rag_demand_guidance_uncertainty",
     ]
-    anchor_chart_df = factors_df[anchor_cols].rename(columns=FACTOR_LABELS)
+    chart_source = active_df if not active_df.empty else factors_df
+    anchor_chart_df = chart_source[anchor_cols].rename(columns=FACTOR_LABELS)
     st.line_chart(anchor_chart_df, width="stretch")
 
     st.markdown("#### Same-Form Item 1A Risk Drift (`1 - cosine_similarity`)")
-    drift_chart_df = factors_df[["rag_risk_drift"]].rename(columns=FACTOR_LABELS)
+    drift_chart_df = chart_source[["rag_risk_drift"]].rename(columns=FACTOR_LABELS)
     st.line_chart(drift_chart_df, width="stretch")
 
     market_df = load_market_features_tier12()

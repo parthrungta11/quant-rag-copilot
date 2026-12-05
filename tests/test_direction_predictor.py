@@ -132,6 +132,30 @@ class TestDirectionPredictor(unittest.TestCase):
         self.assertIsNone(res["actual_return_pct"])
         self.assertIsNone(res["actual_direction"])
 
+    def test_live_mode_handles_multiindex_custom_ticker_beyond_2025(self) -> None:
+        from unittest.mock import patch
+
+        market_df, _ = _make_synthetic_market_and_factors(
+            start="2024-01-02",
+            n_sessions=600,
+            seed=123,
+        )
+        # Convert to MultiIndex like newer yfinance returns
+        multi_df = market_df.copy()
+        multi_df.columns = pd.MultiIndex.from_tuples([(c, "TSLA") for c in multi_df.columns])
+
+        with patch("yfinance.download", return_value=multi_df):
+            res = predict_stock_direction(
+                ticker="TSLA",
+                horizon_days=5,
+                use_live_data=True,
+            )
+
+        self.assertEqual(res["ticker"], "TSLA")
+        self.assertGreater(res["as_of_date"], "2025-08-10")
+        self.assertIn(res["direction"], ("UP", "DOWN"))
+        self.assertEqual(res["features"]["RAG Filing Active"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

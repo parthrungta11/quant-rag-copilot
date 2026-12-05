@@ -253,6 +253,48 @@ class TestChunkerAndQdrantStore(unittest.TestCase):
         self.assertEqual(count_first, len(chunks))
         self.assertEqual(count_second, count_first)
 
+    def test_qdrant_lock_falls_back_to_in_memory(self) -> None:
+        """When local Qdrant storage is locked, FilingVectorStore falls back to :memory:."""
+        from unittest.mock import patch
+        from qdrant_client import QdrantClient
+        from src.rag.vector_store import FilingVectorStore
+
+        embedder = DeterministicMockEmbedder()
+        real_qdrant_client = QdrantClient
+
+        def fake_qdrant_client(*args, **kwargs):
+            if "path" in kwargs:
+                raise RuntimeError(
+                    "Storage folder data/qdrant_db is already accessed by another instance of Qdrant client."
+                )
+            return real_qdrant_client(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with patch("src.rag.vector_store.QdrantClient", side_effect=fake_qdrant_client), patch(
+                "src.rag.vector_store.DEFAULT_SEC_FILINGS_DIR", Path(tmpdir)
+            ):
+                # Write minimal synthetic AAPL_filings.parquet into tmpdir
+                pd.DataFrame(
+                    [
+                        {
+                            "ticker": "AAPL",
+                            "accession_number": "0000320193-24-000099",
+                            "form_type": "10-K",
+                            "filing_date": "2024-11-01",
+                            "report_date": "2024-09-28",
+                            "actionable_session_date": "2024-11-01",
+                            "section": "Item 1A. Risk Factors",
+                            "text": "Supply chain concentration and gross margin risks.",
+                        }
+                    ]
+                ).to_parquet(Path(tmpdir) / "AAPL_filings.parquet", index=False)
+
+                with FilingVectorStore(db_path=Path(tmpdir) / "locked_db", embedder=embedder) as store:
+                    self.assertTrue(store.is_in_memory_fallback)
+                    self.assertEqual(store.count(), 1)
+                    hits = store.search("supply chain", as_of_date="2024-11-15", ticker="AAPL", top_k=3)
+                    self.assertEqual(len(hits), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
