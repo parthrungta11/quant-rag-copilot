@@ -10,6 +10,11 @@ from typing import Any
 import pandas as pd
 import streamlit as st
 
+from src.models.direction_predictor import (
+    LIVE_TICKERS,
+    OFFLINE_TICKERS,
+    predict_stock_direction,
+)
 from src.rag.copilot import QuantFilingCopilot
 from src.rag.vector_store import DEFAULT_QDRANT_PATH, LocalBGEEmbedder
 
@@ -18,12 +23,24 @@ TIER2_END_DATE = dt.date(2025, 8, 10)
 TIER2_START_DATE = dt.date(2021, 1, 1)
 TIER2_END_TS = pd.Timestamp("2025-08-10")
 
+BACKCHECK_MIN_DATE = dt.date(2022, 1, 1)
+BACKCHECK_MAX_DATE = dt.date(2025, 8, 5)
+BACKCHECK_DEFAULT_DATE = dt.date(2025, 5, 1)
+
 FILING_FACTORS_PATH = PROJECT_ROOT / "data" / "processed" / "filing_factors.parquet"
 MARKET_FEATURES_PATH = PROJECT_ROOT / "data" / "processed" / "market_features.parquet"
 BASELINE_METRICS_PATH = PROJECT_ROOT / "reports" / "baseline_validation_metrics.json"
 HAR_RV_METRICS_PATH = PROJECT_ROOT / "data" / "staging" / "volatility_p2_2" / "har_rv_metrics_p2_2.json"
 PORTFOLIO_METRICS_PATH = PROJECT_ROOT / "data" / "staging" / "volatility_p2_4" / "portfolio_metrics_p2_4.json"
 HOLDOUT_METRICS_PATH = PROJECT_ROOT / "data" / "staging" / "volatility_p2_5" / "holdout_metrics_p2_5.json"
+
+HORIZON_OPTIONS: dict[str, int] = {
+    "1 Day (Near Future)": 1,
+    "3 Days (Near Future)": 3,
+    "5 Days (Near Future)": 5,
+    "20 Days / 1 Month (Far Future)": 20,
+    "60 Days / 1 Quarter (Far Future)": 60,
+}
 
 PRESET_QUERIES = [
     "What are the key supply chain and FX risks?",
@@ -76,6 +93,203 @@ def load_json_report(path_str: str) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@st.cache_data(show_spinner="Running leak-free expanding-window model...", ttl=900)
+def run_cached_direction_prediction(
+    ticker: str,
+    horizon_days: int,
+    as_of_date: str | None,
+    use_live_data: bool,
+) -> dict[str, Any]:
+    """Cached wrapper around predict_stock_direction."""
+    return predict_stock_direction(
+        ticker=ticker,
+        horizon_days=horizon_days,
+        as_of_date=as_of_date,
+        use_live_data=use_live_data,
+    )
+
+
+def _render_tab_direction_predictor() -> None:
+    st.subheader("Stock Direction Predictor (UP / DOWN)")
+    st.caption(
+        "Expanding-window Ridge + HistGradientBoostingClassifier ensemble with strict zero look-ahead "
+        "(`Date + horizon <= as_of_date`). Supports Tier 1-2 historical back-check and optional live `yfinance` inference."
+    )
+
+    mode_choice = st.radio(
+        "Data & Evaluation Mode",
+        options=[
+            "Historical Back-Check (Tier 1-2)",
+            "Live Market Prediction (Latest Data)",
+        ],
+        horizontal=True,
+        key="dir_mode_choice",
+    )
+    use_live_data = mode_choice == "Live Market Prediction (Latest Data)"
+
+    ticker_options = list(LIVE_TICKERS if use_live_data else OFFLINE_TICKERS)
+    col_t, col_h, col_d = st.columns([1, 1.5, 1.5])
+    with col_t:
+        selected_ticker = st.selectbox("Ticker", options=ticker_options, index=0, key="dir_ticker")
+    with col_h:
+        horizon_label = st.selectbox(
+            "Forecast Horizon",
+            options=list(HORIZON_OPTIONS.keys()),
+            index=2,  # 5 Days (Near Future) default
+            key="dir_horizon_label",
+        )
+        horizon_days = HORIZON_OPTIONS[horizon_label]
+    with col_d:
+        if use_live_data:
+            st.text_input(
+                "As-Of Session",
+                value="Latest Available Close (yfinance 2y)",
+                disabled=True,
+                key="dir_live_date_display",
+            )
+            cutoff_str = None
+        else:
+            cutoff_date = st.date_input(
+                "Cutoff Date (Tier 1-2 Back-Check)",
+                value=BACKCHECK_DEFAULT_DATE,
+                min_value=BACKCHECK_MIN_DATE,
+                max_value=BACKCHECK_MAX_DATE,
+                key="dir_cutoff_date",
+            )
+            cutoff_str = cutoff_date.isoformat()
+
+    run_clicked = st.button("Run Prediction", type="primary", key="dir_run_btn")
+
+    should_execute = run_clicked or ("dir_last_params" not in st.session_state)
+    if should_execute or (
+        not use_live_data
+        and st.session_state.get("dir_last_params") != (selected_ticker, horizon_days, cutoff_str, use_live_data)
+    ):
+        try:
+            result = run_cached_direction_prediction(
+                ticker=selected_ticker,
+                horizon_days=horizon_days,
+                as_of_date=cutoff_str,
+                use_live_data=use_live_data,
+            )
+            st.session_state["dir_last_result"] = result
+            st.session_state["dir_last_params"] = (selected_ticker, horizon_days, cutoff_str, use_live_data)
+            st.session_state["dir_last_error"] = None
+        except Exception as exc:
+            st.session_state["dir_last_error"] = str(exc)
+
+    err = st.session_state.get("dir_last_error")
+    if err:
+        st.error(f"Prediction failed: {err}")
+        return
+
+    res = st.session_state.get("dir_last_result")
+    if not res:
+        st.info("Click **Run Prediction** to generate a forecast.")
+        return
+
+    # KPI Banner
+    is_up = res["direction"] == "UP"
+    dir_badge = "UP ▲" if is_up else "DOWN ▼"
+    up_pct = float(res["up_probability_pct"])
+    conf_pct = up_pct if is_up else round(100.0 - up_pct, 2)
+    exp_ret_pct = float(res["expected_return_pct"])
+    low_px, high_px = res["expected_price_range"]
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric(
+        f"Predicted Direction ({res['horizon_days']}d)",
+        dir_badge,
+        delta=f"{res['horizon_regime']} | As-Of {res['as_of_date']}",
+    )
+    k2.metric(
+        "UP Confidence",
+        f"{up_pct:.1f}%",
+        delta=f"Call Confidence: {conf_pct:.1f}%",
+    )
+    k3.metric(
+        "Expected Return",
+        f"{exp_ret_pct:+.2f}%",
+        delta=f"Target: ${res['expected_price_target']:.2f} (from ${res['current_close']:.2f})",
+    )
+    k4.metric(
+        "Target Price Range (±1σ)",
+        f"${low_px:.2f} – ${high_px:.2f}",
+        delta=f"Ann. Vol: {res['annualized_volatility_pct']:.1f}%",
+    )
+
+    # Historical Back-Check Verification Card
+    if not use_live_data:
+        st.markdown("#### Actual Outcome Verification (Tier 1-2 Back-Check)")
+        v1, v2, v3 = st.columns(3)
+        if res["actual_return_pct"] is not None:
+            hit_label = "HIT ✓" if res["prediction_correct"] else "MISS ✗"
+            v1.metric(
+                f"Actual {res['horizon_days']}d Outcome ({res['actual_exit_date']})",
+                f"{res['actual_direction']} ({res['actual_return_pct']:+.2f}%)",
+                delta=f"Exit Close: ${res['actual_exit_close']:.2f}",
+            )
+            if res["prediction_correct"]:
+                v2.success(f"**Result: {hit_label}** — Model matched realized direction.")
+            else:
+                v2.warning(f"**Result: {hit_label}** — Realized move differed from forecast.")
+        else:
+            v1.info(
+                f"Realized +{res['horizon_days']}d exit extends past Tier 2 boundary (`2025-08-10`); "
+                "Tier 3 holdout sessions remain sealed."
+            )
+            v2.metric("Training Samples Used", f"{res['train_samples']}", delta=f"Max target <= {res['max_train_target_date']}")
+
+        hit_rate = res.get("rolling_60d_hit_rate_pct")
+        v3.metric(
+            "60-Session Rolling Directional Accuracy",
+            f"{hit_rate:.1f}%" if hit_rate is not None else "N/A",
+            delta="Strict OOS expanding window",
+        )
+    else:
+        hit_rate = res.get("rolling_60d_hit_rate_pct")
+        st.info(
+            f"Live inference on **{res['ticker']}** as of latest session **{res['as_of_date']}** "
+            f"(trained on {res['train_samples']} prior sessions; 60-session rolling OOS hit rate: "
+            f"{f'{hit_rate:.1f}%' if hit_rate is not None else 'N/A'})."
+        )
+
+    # Price & Predicted Range Chart + Feature Table
+    c_chart, c_feats = st.columns([1.4, 1.0])
+    with c_chart:
+        st.markdown(f"#### {res['ticker']} Recent Price Path & {res['horizon_days']}d ±1σ Range")
+        hist_df = res["history_close_df"].copy()
+        last_dt = hist_df.index[-1]
+        proj_dt = last_dt + pd.tseries.offsets.BDay(res["horizon_days"])
+
+        chart_df = hist_df.rename(columns={"Close": "Historical Close"})
+        chart_df["Target Price"] = float("nan")
+        chart_df["Upper Band (+1σ)"] = float("nan")
+        chart_df["Lower Band (-1σ)"] = float("nan")
+
+        # Anchor bands at cutoff close and project to horizon endpoint
+        chart_df.loc[last_dt, "Target Price"] = res["current_close"]
+        chart_df.loc[last_dt, "Upper Band (+1σ)"] = res["current_close"]
+        chart_df.loc[last_dt, "Lower Band (-1σ)"] = res["current_close"]
+
+        proj_row = pd.DataFrame(
+            {
+                "Historical Close": [float("nan")],
+                "Target Price": [res["expected_price_target"]],
+                "Upper Band (+1σ)": [high_px],
+                "Lower Band (-1σ)": [low_px],
+            },
+            index=pd.DatetimeIndex([proj_dt], name="Date"),
+        )
+        combined_chart = pd.concat([chart_df, proj_row])
+        st.line_chart(combined_chart, width="stretch")
+
+    with c_feats:
+        st.markdown("#### Key Technical & SEC Filing Drivers")
+        feat_items = [{"Feature": k, "Value": v} for k, v in res["features"].items()]
+        st.dataframe(pd.DataFrame(feat_items), width="stretch", hide_index=True)
+
+
 def _render_tab_copilot() -> None:
     st.subheader("Temporal SEC Filing Copilot (Point-in-Time Q&A)")
     st.caption(
@@ -95,16 +309,17 @@ def _render_tab_copilot() -> None:
 
     col_ticker, col_date, col_topk = st.columns([1, 1.5, 1.5])
     with col_ticker:
-        ticker = st.selectbox("Ticker", options=["AAPL"], index=0)
+        ticker = st.selectbox("Ticker", options=["AAPL"], index=0, key="rag_ticker")
     with col_date:
         as_of_date = st.date_input(
             "As-Of Cutoff Date (Tier 1-2 Bounded)",
             value=dt.date(2024, 11, 15),
             min_value=TIER2_START_DATE,
             max_value=TIER2_END_DATE,
+            key="rag_as_of_date",
         )
     with col_topk:
-        top_k = st.slider("Top-K Citations", min_value=1, max_value=8, value=5)
+        top_k = st.slider("Top-K Citations", min_value=1, max_value=8, value=5, key="rag_top_k")
 
     st.markdown("**Quick Presets**")
     preset_cols = st.columns(len(PRESET_QUERIES))
@@ -122,13 +337,20 @@ def _render_tab_copilot() -> None:
         st.info("Enter a research question or choose a preset above.")
         return
 
-    copilot = get_copilot()
-    response = copilot.ask(
-        query=query_text.strip(),
-        as_of_date=as_of_date.isoformat(),
-        ticker=ticker,
-        top_k=top_k,
-    )
+    try:
+        copilot = get_copilot()
+        response = copilot.ask(
+            query=query_text.strip(),
+            as_of_date=as_of_date.isoformat(),
+            ticker=ticker,
+            top_k=top_k,
+        )
+    except RuntimeError as exc:
+        st.warning(
+            "Local Qdrant vector store (`data/qdrant_db/`) is currently locked by another active "
+            f"process (such as another Streamlit session). Details: {exc}"
+        )
+        return
 
     st.markdown("#### Synthesized Answer")
     st.info(response["answer"])
@@ -415,18 +637,21 @@ def main() -> None:
     )
     st.title("Quant RAG Copilot")
     st.caption(
-        "Point-in-time SEC EDGAR RAG retrieval, leak-free filing risk factors, "
-        "and HAR-RV volatility-targeted quantitative allocation."
+        "Stock direction prediction (near & far horizon), point-in-time SEC EDGAR RAG retrieval, "
+        "leak-free filing risk factors, and HAR-RV volatility-targeted quantitative allocation."
     )
 
-    tab1, tab2, tab3 = st.tabs(
+    tab0, tab1, tab2, tab3 = st.tabs(
         [
+            "Stock Direction Predictor (UP / DOWN)",
             "Temporal SEC Filing Copilot",
             "Leak-Free Filing Risk Factors & Drift",
             "Quant Pipeline & Volatility Sizing Summary",
         ]
     )
 
+    with tab0:
+        _render_tab_direction_predictor()
     with tab1:
         _render_tab_copilot()
     with tab2:
