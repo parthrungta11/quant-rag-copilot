@@ -31,6 +31,8 @@ class PricePoint(BaseModel):
 
 class PredictResponse(BaseModel):
     ticker: str
+    currency: str = "USD"
+    currency_symbol: str = "$"
     horizon_days: int
     horizon_regime: str
     mode: str

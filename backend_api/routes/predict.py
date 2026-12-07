@@ -55,6 +55,8 @@ def predict_direction(payload: PredictRequest) -> PredictResponse:
 
     return PredictResponse(
         ticker=res["ticker"],
+        currency=res.get("currency", "USD"),
+        currency_symbol=res.get("currency_symbol", "$"),
         horizon_days=res["horizon_days"],
         horizon_regime=res["horizon_regime"],
         mode=res["mode"],

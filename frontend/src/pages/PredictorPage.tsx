@@ -108,6 +108,7 @@ export function PredictorPage() {
   }, [data]);
 
   const isUp = data?.direction === 'UP';
+  const currencySymbol = data?.currency_symbol || '$';
   const callConfidence = data
     ? isUp
       ? data.up_probability_pct
@@ -291,14 +292,18 @@ export function PredictorPage() {
                 {data.expected_return_pct.toFixed(2)}%
               </div>
               <div className="mt-1.5 text-xs text-slate-400 tabular-nums">
-                Target ${data.expected_price_target.toFixed(2)} (Close ${data.current_close.toFixed(2)})
+                Target {currencySymbol}
+                {data.expected_price_target.toFixed(2)} (Close {currencySymbol}
+                {data.current_close.toFixed(2)})
               </div>
             </div>
 
             <div className="rounded-xl bg-[#111827] border border-slate-800 p-5">
               <div className="text-xs text-slate-400">±1σ Volatility Range</div>
               <div className="mt-2 text-2xl font-bold text-sky-300 tabular-nums">
-                ${data.volatility_band_low.toFixed(2)} – ${data.volatility_band_high.toFixed(2)}
+                {currencySymbol}
+                {data.volatility_band_low.toFixed(2)} – {currencySymbol}
+                {data.volatility_band_high.toFixed(2)}
               </div>
               <div className="mt-1.5 text-xs text-slate-400 tabular-nums">
                 Ann. Realized Vol: {data.annualized_volatility_pct.toFixed(1)}%
@@ -325,7 +330,7 @@ export function PredictorPage() {
                   </div>
                   <div className="text-xs text-slate-400 tabular-nums">
                     {data.actual_exit_close !== null
-                      ? `Exit Close: $${data.actual_exit_close.toFixed(2)} · Max Training Target <= ${data.max_train_target_date}`
+                      ? `Exit Close: ${currencySymbol}${data.actual_exit_close.toFixed(2)} · Max Training Target <= ${data.max_train_target_date}`
                       : `Max Training Target <= ${data.max_train_target_date}`}
                   </div>
                 </div>
@@ -374,7 +379,7 @@ export function PredictorPage() {
                     <YAxis
                       domain={['auto', 'auto']}
                       tick={{ fill: '#94a3b8', fontSize: 11 }}
-                      tickFormatter={(v: number) => `$${v.toFixed(0)}`}
+                      tickFormatter={(v: number) => `${currencySymbol}${v.toFixed(0)}`}
                     />
                     <Tooltip
                       contentStyle={{
@@ -383,6 +388,9 @@ export function PredictorPage() {
                         borderRadius: '0.5rem',
                         fontSize: '12px',
                       }}
+                      formatter={(value) =>
+                        typeof value === 'number' ? `${currencySymbol}${value.toFixed(2)}` : ''
+                      }
                     />
                     <Area
                       type="monotone"

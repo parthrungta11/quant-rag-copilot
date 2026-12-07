@@ -156,6 +156,31 @@ class TestDirectionPredictor(unittest.TestCase):
         self.assertIn(res["direction"], ("UP", "DOWN"))
         self.assertEqual(res["features"]["RAG Filing Active"], 0)
 
+    def test_currency_detection_indian_vs_us_tickers(self) -> None:
+        from unittest.mock import patch
+
+        market_df, _ = _make_synthetic_market_and_factors(
+            start="2024-01-02",
+            n_sessions=360,
+            seed=55,
+        )
+        with patch("yfinance.download", return_value=market_df):
+            inr_res = predict_stock_direction(
+                ticker="RELIANCE.NS",
+                horizon_days=5,
+                use_live_data=True,
+            )
+            usd_res = predict_stock_direction(
+                ticker="AAPL",
+                horizon_days=5,
+                use_live_data=True,
+            )
+
+        self.assertEqual(inr_res["currency"], "INR")
+        self.assertEqual(inr_res["currency_symbol"], "₹")
+        self.assertEqual(usd_res["currency"], "USD")
+        self.assertEqual(usd_res["currency_symbol"], "$")
+
 
 if __name__ == "__main__":
     unittest.main()

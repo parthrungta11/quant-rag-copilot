@@ -22,6 +22,8 @@ export interface PricePoint {
 
 export interface PredictResponse {
   ticker: string;
+  currency: string;
+  currency_symbol: string;
   horizon_days: intLike;
   horizon_regime: string;
   mode: string;

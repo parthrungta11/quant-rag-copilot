@@ -86,6 +86,23 @@ def _normalize_datetime_index(df: pd.DataFrame) -> pd.DataFrame:
     return out.sort_index()
 
 
+def _resolve_currency(ticker: str, use_live_data: bool) -> tuple[str, str]:
+    """Resolve ISO currency code and symbol for US and Indian equity tickers."""
+    t_upper = ticker.strip().upper()
+    if t_upper.endswith((".NS", ".BO")) or t_upper in {"^NSEI", "^BSESN"}:
+        return "INR", "₹"
+    if use_live_data:
+        try:
+            import yfinance as yf
+
+            info_currency = yf.Ticker(t_upper).fast_info.get("currency")
+            if isinstance(info_currency, str) and info_currency.strip().upper() == "INR":
+                return "INR", "₹"
+        except Exception:
+            pass
+    return "USD", "$"
+
+
 def _load_offline_market_df(ticker: str) -> pd.DataFrame:
     """Load Tier 1-2 bounded OHLCV data strictly <= 2025-08-10."""
     t_upper = ticker.strip().upper()
@@ -485,9 +502,12 @@ def predict_stock_direction(
     # Recent 90 sessions up to t_pos (zero future leakage) for charting
     hist_start = max(0, t_pos - 89)
     history_slice = feats_df.iloc[hist_start : t_pos + 1][["Close"]].copy()
+    currency, currency_symbol = _resolve_currency(t_upper, use_live_data=use_live_data)
 
     return {
         "ticker": t_upper,
+        "currency": currency,
+        "currency_symbol": currency_symbol,
         "horizon_days": horizon_days,
         "horizon_regime": "Near-Future" if horizon_days in NEAR_HORIZONS else "Far-Future",
         "mode": "Live Market Data" if use_live_data else "Historical Back-Check (Tier 1-2)",
